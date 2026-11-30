@@ -26,13 +26,13 @@ ultrasonic = ultrasonic()
 while True:
     # Lees afstand uit
     distance = ultrasonic.Distance_accurate()
-    print("distance is %d cm"%(distance) )
+    print("distance is", distance, "cm")
 ```
 **Wat gebeurt hier?**
 - `while True:` betekent: blijf dit oneindig herhalen
 - `Distance_accurate()` meet de afstand in centimeters
 - Die waarde bewaren we in `distance`
-- Met `print(...)` tonen we de gemeten afstand in de seriele monitor
+- Met `print(...)` tonen we de gemeten afstand in de seriële monitor
 - Voorbeeld uitvoer: `distance is 24 cm`
 
 ```python

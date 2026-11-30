@@ -211,10 +211,10 @@ strip_empty(s)
 
 # ---------------------------------------------------------------- 3 introductie: waar staan we
 s = new(L_TITLE_ONLY, "Waar staan we in de cursus?",
-        "Introductie (±3 min). Koppel terug aan het bezoek aan Hoppenbouwers: daar zag je robots in de praktijk.\n"
+        "Introductie (±3 min). Koppel terug aan het bezoek aan Hoppenbrouwers: daar zag je robots in de praktijk.\n"
         "Vraag: 'Wie heeft al eens geprogrammeerd?' Handen tellen — geeft je een beeld van de groep.\n"
         "Kernboodschap: een robot doet precies wat jij hem opdraagt. Daarvoor heb je een programmeertaal nodig.")
-steps = [("Vorige week", "Bezoek Hoppenbouwers: robots in de praktijk", LILAC_T),
+steps = [("Vorige week", "Bezoek Hoppenbrouwers: robots in de praktijk", LILAC_T),
          ("Vandaag", "Leren programmeren in Python", RED_T),
          ("Volgende week", "Je eigen robot bouwen en programmeren", BLUE_T)]
 x = 0.8
@@ -245,14 +245,14 @@ strip_empty(s)
 
 # ---------------------------------------------------------------- 5 werkwijze
 s = new(L_TITLE_ONLY, "Zo werken we vandaag",
-        "Belangrijkste dia van de introductie. Op het HBO wordt verwacht dat je zelf informatie zoekt en uitprobeert.\n"
+        "Belangrijkste dia van de introductie. Op het hbo wordt verwacht dat je zelf informatie zoekt en uitprobeert.\n"
         "Leg de regel uit: eerst 5 minuten zelf proberen, dan je buur, dan de docent.\n"
         "Vertel dat je af en toe de groep even stilzet voor een korte uitleg (max. 5 min) als veel mensen bij een nieuw onderwerp zijn.")
 items = [("Lees de handleiding", "Alle uitleg en opdrachten staan in het online lesmateriaal: les 2a en les 2b."),
          ("Probeer en test", "Typ de code zelf over, druk op Run en kijk wat er gebeurt. Fouten maken mag!"),
          ("Vastgelopen?", "Eerst 5 minuten zelf → dan je buur → dan de docent."),
          ("Korte uitleg", "Bij een nieuw onderwerp leg ik het kort uit, precies op het moment dat je het nodig hebt.")]
-text(s, 0.8, 1.35, 11.8, 0.4, "Zelfstandig werken, net als op het HBO", size=18, italic=True, color=MUTED)
+text(s, 0.8, 1.35, 11.8, 0.4, "Zelfstandig werken, net als op het hbo", size=18, italic=True, color=MUTED)
 y = 1.95
 for k, (h, b) in enumerate(items):
     circle_num(s, 0.8, y + 0.12, k + 1, fill=RED if k < 3 else NAVY)
@@ -496,7 +496,7 @@ strip_empty(s)
 doen("Aan de slag: opdracht 1", [
     ("1.1  ", "Vraag naam en leeftijd en print een begroeting"),
     ("1.2  ", "Maak een rekenmachine die twee getallen optelt"),
-    ("1.3  ", "Vraag favoriet eten en kleur, print een leuke zin"),
+    ("1.3  ", "Vraag naar je favoriete eten en kleur, print een leuke zin"),
 ], "Opdracht 2b-1 (±10 min). Bij 1.1 komt str(leeftijd) voor: vraag waarom dat nodig is.",
     foot="Lesmateriaal: les 2b, opdracht 1")
 
@@ -573,7 +573,7 @@ doen("Aan de slag: opdracht 4", [
     ("C  Raadspel  ", "– met hints: te hoog of te laag"),
     ("Daarna: ", "breid uit met meer vragen, opties of foutafhandeling"),
 ], "Opdracht 2b-4 (tot ±15:30). Hier komt alles samen. Stimuleer uitbreiden: dat is het verschil tussen overtypen en echt programmeren.\n"
-   "Laat 1 of 2 studenten aan het eind kort hun programma laten zien.",
+   "Laat aan het eind 1 of 2 studenten kort hun programma zien.",
     foot="Lesmateriaal: les 2b, opdracht 4")
 
 # ---------------------------------------------------------------- hulpkaart 2b

@@ -15,7 +15,7 @@ We halen gereedschap uit onze "gereedschapskist":
 - `time`: voor het wachten tussen metingen
 
 ```python
-# Definieer de lijnvolg sensoren, 1-4 van links naar rechts
+# Definieer de lijnvolgsensoren, 1-4 van links naar rechts
 # Zwart wordt herkend als 0 en wit als 1
 # Tracing_1 Tracing_2 Tracing_3 Tracing_4
 #    2         3        4          5     
@@ -37,12 +37,12 @@ Tracing_4 = Pin(5, Pin.IN)
 
 ```python
 while True:
-    print("T1: %d T2: %d T3: %d T4: %d "%(Tracing_1.value(),Tracing_2.value(),Tracing_3.value(),Tracing_4.value()))
+    print("T1:", Tracing_1.value(), "T2:", Tracing_2.value(), "T3:", Tracing_3.value(), "T4:", Tracing_4.value())
 ```
 **Wat gebeurt hier?**
 - `while True:` = herhaal dit totdat de robot uit gaat
 - `Tracing_1.value()` = vraag sensor 1: "Wat zie jij?"
-- `%d` betekent: "zet hier een getal in" (0 of 1)
+- Met komma's zet je tekst en de meetwaarden (0 of 1) achter elkaar op één regel
 - Voorbeeld uitvoer: `T1: 0 T2: 0 T3: 1 T4: 1` betekent:
   - Sensor 1 ziet ZWART (op de lijn)
   - Sensor 2 ziet ZWART (op de lijn)

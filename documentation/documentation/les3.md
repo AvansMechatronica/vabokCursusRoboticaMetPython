@@ -35,7 +35,7 @@ De **Pico-robot** is een klein robotvoertuig dat wordt aangestuurd door een **Ra
 ### Bouwstappen
 [Bekijk de bouwstappen hier](les3_bouwstappen.md)
 
-**De raspberry Pi wordt door je docent geprogrammeerd met de benodigde firmware. Je kunt deze stap dus overslaan!**
+**De Raspberry Pi wordt door je docent geprogrammeerd met de benodigde firmware. Je kunt deze stap dus overslaan!**
 
 
 ### Onderdelen herkennen - Opdracht
@@ -85,9 +85,9 @@ Bekijk je robot goed en beantwoord de volgende vragen:
 Hello, Robot!
 ```
 
-Type dit in de Shell en druk op Enter. Zie je "Hello, Robot!"? Dan werkt alles!
+Typ dit in de Shell en druk op Enter. Zie je "Hello, Robot!"? Dan werkt alles!
 
-Hieronder kun je zien hoe het op je scherm er uit ziet.
+Hieronder kun je zien hoe het er op je scherm uitziet.
 ![imgage](../images/thony_hello_world.png)
 
 ## Stap 3: De pico_car bibliotheek installeren
@@ -114,16 +114,16 @@ We schrijven een eenvoudig programma dat:
 **Stap 4.2:** Type de volgende code over:
 
 ```python
-# Import de pico_car bibliotheek
+# Importeer de pico_car-bibliotheek
 from pico_car import pico_car
 import time
 
-# Maak een Motor object aan
+# Maak een Motor-object aan
 Motor = pico_car()
 
 print("Robot start met bewegen!")
 
-# Auto vooruit, parameter (Linker motor snelheid, Rechter motor snelheid)
+# Auto vooruit, parameter (snelheid linkermotor, snelheid rechtermotor)
 # Snelheid kan tussen 0-255 zijn
 Motor.Car_Run(255, 255)
 
@@ -135,7 +135,7 @@ Motor.Car_Stop()
 
 print("Robot gestopt!")
 ```
-De uitleg van dit  programma kun je vinden in de [Eerste Robot Programma Code Uitleg](les3_eerste_robot_programma.md).
+De uitleg van dit programma kun je vinden in de [Eerste Robot Programma Code Uitleg](les3_eerste_robot_programma.md).
 
 **Stap 4.3:** Bewaar het programma
 - Klik op **"File"** → **"Save as..."**
@@ -223,14 +223,14 @@ Als je wilt dat het programma automatisch start wanneer je de robot aanzet:
 
 ❌ **Foutmelding in Thonny**
 - Lees de foutmelding goed
-- Controleer of je `pico_car.py` hebt geüpload naar de Pico
+- Controleer in Thonny (**Weergave → Bestanden**) of `pico_car.py` op de Pico staat. Staat hij er niet? Vraag de docent
 - Controleer of je code exact hetzelfde is als het voorbeeld
 
 ### Test 2: Snelheid aanpassen
 
 Nu gaan we experimenteren met verschillende snelheden!
 
-**Opdracht 2.1:** Langzamer rijden
+**Test 2a:** Langzamer rijden
 ```python
 from pico_car import pico_car
 import time
@@ -243,7 +243,7 @@ time.sleep(5)
 Motor.Car_Stop()
 ```
 
-**Opdracht 2.2:** Verschillende snelheden per motor
+**Test 2b:** Verschillende snelheden per motor
 ```python
 from pico_car import pico_car
 import time
@@ -272,7 +272,23 @@ De `pico_car` bibliotheek heeft meer functies dan alleen vooruit rijden!
 | `Motor.Car_Right(links, rechts)` | Draai naar rechts |
 | `Motor.Car_Stop()` | Stop beide motoren |
 
-**Opdracht 2.3:** Maak een vierkant
+## Opdrachten
+
+Werk de opdrachten op volgorde door: ze worden steeds een stukje moeilijker.
+
+### Opdracht 1: Basis bewegingen
+Schrijf programma's voor de volgende bewegingen:
+- **A)** Rij 3 seconden vooruit, stop, rij 3 seconden achteruit
+- **B)** Rij 2 seconden vooruit, draai 1 seconde naar links, rij 2 seconden vooruit
+- **C)** Maak een "zigzag" beweging
+
+### Opdracht 2: Snelheid experimenteren
+- **A)** Rij met 3 verschillende snelheden (langzaam, gemiddeld, snel)
+- **B)** Vind de minimale snelheid waarbij de robot nog beweegt
+
+### Opdracht 3: Patronen maken
+
+**A)** Maak een vierkant. Hiervoor gebruik je een for-loop uit les 2b:
 ```python
 from pico_car import pico_car
 import time
@@ -293,7 +309,9 @@ for i in range(4):
 Motor.Car_Stop()
 ```
 
-**Opdracht 2.4:** Maak een dans-programma
+**B)** Programmeer de robot om een driehoek te rijden
+
+**C)** Maak een dans-programma:
 ```python
 from pico_car import pico_car
 import time
@@ -322,23 +340,9 @@ Motor.Car_Stop()
 print("Dans afgelopen!")
 ```
 
-## Opdrachten
+**D)** Maak een "obstakelvermijding" patroon: vooruit, links, vooruit, rechts, vooruit
 
-### Opdracht 1: Basis bewegingen
-Schrijf programma's voor de volgende bewegingen:
-- **A)** Rij 3 seconden vooruit, stop, rij 3 seconden achteruit
-- **B)** Rij 2 seconden vooruit, draai 1 seconde naar links, rij 2 seconden vooruit
-- **C)** Maak een "zigzag" beweging
-
-### Opdracht 2: Snelheid experimenteren
-- **A)** Rij met 3 verschillende snelheden (langzaam, gemiddeld, snel)
-- **B)** Rij in een cirkel door één motor sneller te laten draaien
-- **C)** Vind de minimale snelheid waarbij de robot nog beweegt
-
-### Opdracht 3: Patronen maken
-- **A)** Programmeer de robot om een driehoek te rijden
-- **B)** Programmeer de robot om een achtje (∞) te rijden
-- **C)** Maak een "obstakelvermijding" patroon: vooruit, links, vooruit, rechts, vooruit
+**E)** Programmeer de robot om een achtje (∞) te rijden
 
 ### Opdracht 4: Uitdaging!
 Programmeer de robot om:
@@ -356,10 +360,10 @@ Programmeer de robot om:
 **Oplossing:** Pas de snelheden aan in je code
 ```python
 # Als robot naar links trekt:
-Motor.Car_Run(220, 255)  # Linker motor iets langzamer
+Motor.Car_Run(220, 255)  # Linkermotor iets langzamer
 
 # Als robot naar rechts trekt:
-Motor.Car_Run(255, 220)  # Rechter motor iets langzamer
+Motor.Car_Run(255, 220)  # Rechtermotor iets langzamer
 ```
 
 ### Probleem 2: Robot reageert traag
@@ -368,7 +372,7 @@ Motor.Car_Run(255, 220)  # Rechter motor iets langzamer
 
 ### Probleem 3: ImportError: no module named 'pico_car'
 **Oorzaak:** De bibliotheek is niet geüpload naar de Pico
-**Oplossing:** Upload `pico_car.py` opnieuw naar de Raspberry Pi Pico
+**Oplossing:** Controleer of je `pico_car` met kleine letters schrijft. Staat `pico_car.py` niet meer op de Pico? Vraag de docent om hem terug te zetten
 
 ### Probleem 4: Robot stopt niet
 **Oorzaak:** `Motor.Car_Stop()` wordt niet aangeroepen
@@ -409,8 +413,8 @@ Motor.Car_Run(255, 255)  # Start motoren op volle snelheid
 In deze les heb je:
 - ✅ De Pico-robot in elkaar gezet
 - ✅ Thonny IDE geïnstalleerd en geconfigureerd
-- ✅ MicroPython geïnstalleerd op de Raspberry Pi Pico
-- ✅ De pico_car bibliotheek geüpload
+- ✅ Thonny verbonden met de Raspberry Pi Pico
+- ✅ Een programma opgeslagen op de Pico
 - ✅ Je eerste robotprogramma geschreven
 - ✅ De robot laten bewegen met verschillende snelheden
 - ✅ Verschillende bewegingspatronen geprogrammeerd
@@ -435,17 +439,15 @@ Programmeer de robot om:
 - Programmeer een route eromheen
 - Probeer zo snel mogelijk te zijn
 
-**Uitdaging D:** Muzikale robot
-- Combineer beweging met geluid (als je buzzer hebt aangesloten)
-- Maak een dans met muziek!
-
 ## Volgende les
 
-In de volgende les gaan we verder met:
-- Sensoren uitlezen (ultrasone sensor, lijnvolg sensoren)
-- De robot laten reageren op zijn omgeving
-- Automatische obstakelvermijding programmeren
-- If-statements en loops gebruiken voor slimmere robots
+In de volgende les (les 4) gaan we verder met de actoren van de robot:
+- Motoren nauwkeuriger aansturen
+- De LED aan- en uitzetten
+- Tekst tonen op het OLED-display
+- Geluid maken met de buzzer en je eigen functies schrijven
+
+In les 5 leer je daarna sensoren uitlezen, zodat de robot kan reageren op zijn omgeving.
 
 ## Veelgestelde vragen (FAQ)
 ### Hoe kan ik de Python-bestanden op de Pico-robot bekijken?

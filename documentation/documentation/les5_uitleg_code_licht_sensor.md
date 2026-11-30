@@ -36,14 +36,14 @@ while True:
 - Dit getal slaan we op in `LightS1` en `LightS2` (twee variabelen = twee dozen om getallen in op te slaan)
 
 ```python
-    print("light1 is %d"%(LightS1) )
-    print("light2 is %d"%(LightS2) )
+    print("light1 is", LightS1)
+    print("light2 is", LightS2)
 ```
 **Wat gebeurt hier?**
 We laten zien wat de sensoren hebben gemeten:
 - `print()` schrijft het naar het scherm
-- `%d` betekent "zet hier een getal in"
-- `%(LightS1)` betekent "gebruik de waarde van sensor 1"
+- Tussen de haakjes staan tekst en een variabele, gescheiden door een komma
+- Python zet er automatisch een spatie tussen, bijvoorbeeld: `light1 is 31245`
 
 ```python
     time.sleep(0.5)

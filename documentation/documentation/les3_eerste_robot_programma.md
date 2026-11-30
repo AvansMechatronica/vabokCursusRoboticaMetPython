@@ -6,7 +6,7 @@ Dit is het allereerste programma voor je Pico-robot! Het programma laat de robot
 ## Stap-voor-stap uitleg
 
 ```python
-# Import de pico_car bibliotheek
+# Importeer de pico_car-bibliotheek
 from pico_car import pico_car
 import time
 ```
@@ -16,7 +16,7 @@ import time
 - Dit is als het pakken van je gereedschap voordat je gaat bouwen
 
 ```python
-# Maak een Motor object aan
+# Maak een Motor-object aan
 Motor = pico_car()
 ```
 **Wat gebeurt hier?**
@@ -32,7 +32,7 @@ print("Robot start met bewegen!")
 - Dit helpt ons zien dat het programma is gestart
 
 ```python
-# Auto vooruit, parameter (Linker motor snelheid, Rechter motor snelheid)
+# Auto vooruit, parameter (snelheid linkermotor, snelheid rechtermotor)
 # Snelheid kan tussen 0-255 zijn
 Motor.Car_Run(255, 255)
 ```

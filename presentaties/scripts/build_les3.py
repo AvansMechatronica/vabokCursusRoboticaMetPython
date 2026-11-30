@@ -181,7 +181,7 @@ strip_empty(s)
 
 # ---------------------------------------------------------------- stap 1 let op
 s = new(L_TITLE_ONLY, "Let op bij stap 1: de motoren",
-        "Just-in-time tip: dit is de meest gemaakte fout bij het bouwen. Een verkeerd gemonteerde motor betekent later alles weer uit elkaar halen.\n"
+        "Just-in-time tip: dit is de meestgemaakte fout bij het bouwen. Een verkeerd gemonteerde motor betekent later alles weer uit elkaar halen.\n"
         "Laat de afbeelding rechts zien en wijs de smalle sleuf en de tinnen strip aan.")
 pic(s, MNT + "Montage-1.png", 0.8, 1.7, 6.2, 4.4)
 pic(s, MNT + "Montage-1a.png", 7.2, 1.7, 2.6, 4.4)
@@ -344,12 +344,12 @@ strip_empty(s)
 
 doen("Aan de slag: opdracht 1 t/m 4", [
     ("1  Bewegingen  ", "vooruit/achteruit, bocht, zigzag"),
-    ("2  Snelheid  ", "drie snelheden, cirkel, minimale snelheid"),
-    ("3  Patronen  ", "vierkant, driehoek, achtje"),
+    ("2  Snelheid  ", "drie snelheden, minimale snelheid"),
+    ("3  Patronen  ", "vierkant, driehoek, dans, ontwijkpatroon, achtje"),
     ("4  Uitdaging  ", "vooruit, 360° draaien en terug naar het begin"),
     ("Tip: ", "gebruik een for-loop uit les 2 voor herhalingen"),
 ], "Opdrachten (tot ±15:30). Moedig aan om een logboek bij te houden: welke snelheid en tijd geeft een draai van 90 graden?\n"
-   "Snelle studenten: extra uitdagingen A–D in de handleiding.",
+   "Snelle studenten: extra uitdagingen A–C in de handleiding.",
     foot="Lesmateriaal: les 3, opdrachten 1–4")
 
 # ---------------------------------------------------------------- troubleshooting
@@ -390,7 +390,7 @@ for h, b in acts:
     circle_num(s, 7.15, y, "→", fill=RED, d=0.45, size=14)
     text(s, 7.8, y - 0.05, 4.6, 0.55, [[(h + "  ", {"bold": True}), (b, {})]], size=17, anchor=MSO_ANCHOR.MIDDLE)
     y += 0.8
-text(s, 7.15, 5.6, 5.2, 0.4, "Thuis: extra uitdagingen A–D in de handleiding", size=14, italic=True, color=MUTED)
+text(s, 7.15, 5.6, 5.2, 0.4, "Thuis: extra uitdagingen A–C in de handleiding", size=14, italic=True, color=MUTED)
 strip_empty(s)
 
 # ---------------------------------------------------------------- eindslide naar achteren

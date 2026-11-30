@@ -1,8 +1,8 @@
 ![image](../images/yonder-logo.png)
 ![image](../images/avans-hogeschool-logo.png)
 
-# Discaimer  
-Al het hier gepresenteerde materaiaal is onder voorbehoud van nader te bepalen leerdoelen en inhoudelijke inhoud.
+# Disclaimer  
+Al het hier gepresenteerde materiaal is onder voorbehoud van nader te bepalen leerdoelen en inhoudelijke inhoud.
 
 # Inleiding
 

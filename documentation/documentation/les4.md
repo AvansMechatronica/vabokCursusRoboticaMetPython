@@ -11,16 +11,16 @@ Een actor is een apparaat dat signalen van een computer of microcontroller omzet
 De pico-robot heeft twee motoren die de wielen aandrijven. Je kunt deze motoren programmeren om vooruit, achteruit, links of rechts te bewegen. Hier is een voorbeeld van hoe je de motoren kunt aansturen:
 
 ```python
-# Import de pico_car bibliotheek
+# Importeer de pico_car-bibliotheek
 from pico_car import pico_car
 import time
 
-# Maak een Motor object aan
+# Maak een Motor-object aan
 Motor = pico_car()
 
 print("Robot start met bewegen!")
 
-# Auto vooruit, parameter (Linker motor snelheid, Rechter motor snelheid)
+# Auto vooruit, parameter (snelheid linkermotor, snelheid rechtermotor)
 # Snelheid kan tussen 0-255 zijn
 Motor.Car_Run(255, 255)
 
@@ -39,17 +39,13 @@ De uitleg van dit Python-programma vind je in de [Motor Code Uitleg](les3_eerste
 De robot gaat rijden!!! Plaats de robot op een open oppervlak voordat je dit programma uitvoert, of houd de robot vast terwijl je het programma uitvoert.
 :::
 
-### Opdracht 1
-Expirimenteer met verschillende snelheden en richtingen door de parameters van `Motor.Car_Run()` aan te passen. Probeer bijvoorbeeld de robot langzaam vooruit te laten rijden of een bocht naar links te maken.
+### Opwarmer (±5 minuten)
+De motoren ken je al uit les 3. Schrijf kort een programma dat de robot:
+* 3 seconden vooruit laat rijden
+* 2 seconden een bocht naar rechts laat maken (door de linker motor sneller te laten draaien dan de rechter)
+* laat stoppen
 
-### Opdracht 2
-Maak een programma dat de robot dat de volgende stappen uitvoert:
-* 3 seconden vooruit 
-* bocht naar rechts (door de linker motor sneller te laten draaien dan de rechter) voor 2 seconden
-* 3 seconden vooruit
-* stop 2 seconden
-* 5 seconden achteruit
-* stop
+Je kunt ook je programma van les 3, opdracht 1 gebruiken. Dit motorprogramma breid je in de volgende opdrachten uit met de LED, het display en de buzzer.
 
 
 ## LED
@@ -77,14 +73,14 @@ De uitleg van dit Python-programma vind je in de [LED Code Uitleg](les4_uitleg_l
 Breid het programma van de motoren uit door de LED aan te zetten wanneer de robot vooruit rijdt en uit te zetten wanneer de robot stopt.
 
 ## Display
-Op de pico-robot zit ook een klein schermpje, een OLED-display. OLED staat voor "Organic Light Emitting Diode". Je kent mischien de term wel van de OLDE-tv, deze werkt op dezefde principe. Je kunt hier tekst en eenvoudige afbeeldingen op weergeven. Hier is een voorbeeld van hoe je het OLED-display kunt gebruiken:
+Op de pico-robot zit ook een klein schermpje, een OLED-display. OLED staat voor "Organic Light Emitting Diode". Je kent misschien de term wel van de OLED-tv, deze werkt volgens hetzelfde principe. Je kunt hier tekst en eenvoudige afbeeldingen op weergeven. Hier is een voorbeeld van hoe je het OLED-display kunt gebruiken:
 
 ```python
 from machine import Pin, I2C
 from pico_car import SSD1306_I2C
 import time
 
-# Stel I2C pinnen in
+# Stel de I2C-pinnen in
 i2c = I2C(1, scl=Pin(15), sda=Pin(14), freq=100000)
 # Initialiseer OLED
 oled = SSD1306_I2C(128, 32, i2c)
@@ -111,19 +107,50 @@ De uitleg van dit Python-programma vind je in de [Display Code Uitleg](les4_uitl
 Programmeer een programma dat de tekst "Pico Robot" op het OLED-display toont wanneer de robot vooruit rijdt en "Stopped" wanneer de robot stopt. 
 
 ## Buzzer
-De pico-robot heeft ook een buzzer, een klein apparaatje dat geluid kan maken. Je kunt deze buzzer gebruiken om geluidssignalen te geven. Hier is een voorbeeld van hoe je de buzzer kunt aansturen:
+De pico-robot heeft ook een buzzer, een klein apparaatje dat geluid kan maken. Je kunt deze buzzer gebruiken om geluidssignalen te geven. We beginnen met een eenvoudig piepje:
 
 ```python
 from machine import Pin, PWM
 import time
-# Stel buzzer pin in
+
+# Stel de buzzerpin in
+BZ = PWM(Pin(22))
+
+def piep():
+    BZ.freq(1000)        # toonhoogte: 1000 Hz
+    BZ.duty_u16(500)     # geluid aan
+    time.sleep(0.2)      # 0,2 seconde wachten
+    BZ.duty_u16(0)       # geluid uit
+
+piep()
+time.sleep(1)
+piep()
+```
+
+### Nieuw: een eigen functie met `def`
+Met `def piep():` maak je een eigen **functie**: een stukje code met een naam. De regels die ingesprongen onder `def` staan, worden pas uitgevoerd als je de functie **aanroept** met `piep()`. Zo kun je hetzelfde piepje zo vaak gebruiken als je wilt, zonder de code steeds opnieuw te typen.
+
+:::{note}
+Vergeet `BZ.duty_u16(0)` niet, anders blijft de buzzer piepen.
+:::
+
+### Opdracht
+Breid je motorprogramma uit: laat de robot een piepje geven met je functie `piep()` wanneer hij gaat rijden en wanneer hij stopt.
+
+### Extra: een liedje afspelen
+Wil je meer? Met een lijst van tonen (zie les 2b, "Eén item uit een lijst halen") kun je een heel liedje afspelen:
+
+```python
+from machine import Pin, PWM
+import time
+# Stel de buzzerpin in
 BZ = PWM(Pin(22))
 BZ.freq(1000)
 # Initialiseer muziek
 CM = [0, 330, 350, 393, 441, 495, 556, 624] 
 song = [CM[1],CM[1],CM[5],CM[5],CM[6],CM[6],CM[5],CM[4],CM[4],CM[3],CM[3],CM[2],CM[2],CM[1],]
 beat = [ 0.5,0.5,0.5,0.5,0.5,0.5,1,0.5,0.5,0.5,0.5,0.5,0.5,1,]
-# Muziek functie   
+# Muziekfunctie   
 def music():
         print('Speelt liedje ...')
         for i in range(len(song)):
@@ -138,8 +165,8 @@ print("Einde")
 ```
 De uitleg van dit Python-programma vind je in de [Buzzer Code Uitleg](les4_uitleg_buzzer.md).
 
-### Opdracht
-Programmeer een programma dat een piepje afspeelt op de buzzer wanneer de robot vooruit rijdt en stopt wanneer de robot stopt.
+### Extra opdracht
+Maak een eigen functie, bijvoorbeeld `sirene()` of `toeter()`, en gebruik die in je motorprogramma.
 
 ### Next Level: NeoPixels
 De pico-robot heeft ook een rijtje van 8 kleine 3 kleuren-leds, ook wel NeoPixels genoemd. Deze kleuren leds zitten aan de onderkant van de robot. Deze kunnen in verschillende kleuren oplichten. Hier is een voorbeeld van hoe je de NeoPixels kunt aansturen:
@@ -154,7 +181,7 @@ pixels = ws2812b(num_leds, 0)
 # Zet alle leds aan
 pixels.fill(10,10,10)
 pixels.show()
-# Lopend licht effect
+# Lopend lichteffect
 while True:
     for i in range(num_leds):
         for j in range(num_leds):

@@ -78,7 +78,7 @@ print("De som is:", som)
 **1.3** Vraag om iemands favoriet eten en kleur:
 ```python
 # Jouw code hier
-# Vraag om favoriet eten en favoriet kleur
+# Vraag naar je favoriete eten en je favoriete kleur
 # Print een leuke zin met beide antwoorden
 ```
 
@@ -278,6 +278,26 @@ for kleur in kleuren:
     print("Mijn favoriete kleur is", kleur)
 ```
 
+### Eén item uit een lijst halen
+
+Elk item in een lijst heeft een volgnummer: de **index**. Python begint te tellen bij 0.
+
+```python
+kleuren = ["rood", "blauw", "groen", "geel"]
+print(kleuren[0])     # rood
+print(kleuren[2])     # groen
+print(len(kleuren))   # 4: het aantal items in de lijst
+```
+
+Met `len()` en `range()` kun je ook via de index door een lijst lopen:
+
+```python
+for i in range(len(kleuren)):
+    print(i, kleuren[i])
+```
+
+Dit gebruik je in les 4 om met de buzzer een liedje af te spelen.
+
 ### While-loop: Herhalen tot een voorwaarde niet meer waar is
 
 Een **while-loop** blijft draaien zolang een voorwaarde waar is.
@@ -309,7 +329,7 @@ while teller < 5:
 
 Zorg er altijd voor dat de voorwaarde op een gegeven moment niet meer waar is!
 
-### When to use which?
+### Wanneer gebruik je welke loop?
 
 - **For-loop**: Als je weet hoeveel keer iets herhaald moet worden
 - **While-loop**: Als je wilt herhalen totdat een bepaalde voorwaarde niet meer waar is
@@ -438,6 +458,10 @@ else:
 print("Je score is:", score, "van de 3")
 ```
 
+:::{tip}
+`antwoord.lower()` zet de tekst om naar kleine letters. Zo wordt zowel "Amsterdam" als "amsterdam" goed gerekend.
+:::
+
 ### Optie B: Rekenmachine menu
 ```python
 print("=== REKENMACHINE ===")
@@ -474,6 +498,9 @@ while True:
 ```
 
 ### Optie C: Raadspel met hints
+
+Hier gebruik je de module `random`. Met `import random` haal je die op en `random.randint(1, 100)` kiest een willekeurig geheel getal van 1 tot en met 100.
+
 ```python
 import random
 
@@ -630,7 +657,7 @@ In deze les heb je geleerd:
 ```python
 # Vraag hoeveel letters het wachtwoord moet hebben
 # Genereer een wachtwoord met letters en cijfers
-# Tip: gebruik de random module
+# Tip: gebruik de random module (zie Optie C), bijvoorbeeld random.choice("abc123")
 ```
 
 **Opdracht D:** Gemiddelde berekenen
@@ -646,7 +673,7 @@ In deze les heb je geleerd:
 # Maar: als het getal deelbaar is door 3, print "Fizz"
 # Als het deelbaar is door 5, print "Buzz"
 # Als het deelbaar is door beide, print "FizzBuzz"
-# Tip: gebruik de modulo operator %
+# Tip: gebruik de modulo-operator %
 ```
 
 

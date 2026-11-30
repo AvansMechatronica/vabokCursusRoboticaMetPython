@@ -42,11 +42,11 @@ CM = [0, 330, 350, 393, 441, 495, 556, 624]
 **Wat gebeurt hier?**
 - Dit is een lijst met verschillende frequenties (tonen)
 - `CM[0] = 0` — geen geluid (stil)
-- `CM[1] = 330 Hz` — lage Do note
-- `CM[2] = 350 Hz` — Re note
-- `CM[3] = 393 Hz` — Mi note
+- `CM[1] = 330 Hz` — lage Do-noot
+- `CM[2] = 350 Hz` — Re-noot
+- `CM[3] = 393 Hz` — Mi-noot
 - ... en zo verder
-- Deze list is zoals een piano keyboard — elk getal is een ander toetje!
+- Deze lijst is zoals een pianotoetsenbord — elk getal is een andere toets!
 
 ### Stap 4: De melodie kiezen
 ```python
@@ -105,6 +105,6 @@ print("Einde")
 2. **Tonen definiëren** — We zeggen wat de frequenties zijn (Do, Re, Mi...)
 3. **Volgorde bepalen** — We zeggen welke noten we willen spelen
 4. **Ritme toevoegen** — We zeggen hoe lang elke noot moet spelen
-5. **Afspelen** — We voeren de musik() functie uit
+5. **Afspelen** — We voeren de music() functie uit
 
 De robot laat de buzzer verschillende tonen afspelen volgens de opgegeven frequenties en duur — zo kun je muziek maken met de buzzer!

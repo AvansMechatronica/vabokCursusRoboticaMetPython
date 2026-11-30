@@ -8,17 +8,17 @@ IMG_SITE = sys.argv[3]
 
 # ---------------------------------------------------------------- titel + planning
 titel("5: Programmeren van sensoren",
-      "Welkom. Vandaag leert de robot waarnemen: licht, afstand en lijnen op de grond.\n"
+      "Welkom. Vandaag leert de robot waarnemen: afstand, lijnen op de grond en licht.\n"
       "Daarna laat je hem zelf beslissen wat hij doet: sensor → beslissen → actor.")
 
 agenda([
     ("12:30  ", "Introductie en terugblik"),
-    ("12:45  ", "Lichtsensoren"),
-    ("13:10  ", "Ultrasone sensor: afstand meten"),
-    ("13:30  ", "Botsing vermijden (opdracht 2 en 3)"),
+    ("12:45  ", "Ultrasone sensor: afstand meten"),
+    ("13:10  ", "Botsing vermijden (opdracht 2 en 3)"),
     ("14:00  ", "Pauze"),
     ("14:15  ", "Trackingsensoren: lijnen zien"),
-    ("14:45  ", "Uitdaging: lijn volgen of obstakels ontwijken"),
+    ("14:40  ", "Lijn volgen (opdracht 2)"),
+    ("15:15  ", "Extra: lichtsensoren"),
     ("15:30  ", "Afsluiting en vooruitblik"),
 ], "De tijden zijn richtlijnen. Botsing vermijden is het belangrijkste onderdeel: daar komt alles samen.")
 
@@ -57,9 +57,9 @@ for k, (h, b, l, f, c) in enumerate(flow):
     if k < 2:
         text(s, x + 3.62, 2.2, 0.5, 0.8, "→", size=36, bold=True, color=NAVY, align=PP_ALIGN.CENTER)
     x += 4.1
-sens = [("Lichtsensoren", "0 … 65535", "analoog: veel tussenwaarden"),
-        ("Ultrasoon", "bijv. 24 cm", "afstand tot een voorwerp"),
-        ("Trackingsensoren", "0 of 1", "digitaal: zwart of wit")]
+sens = [("Ultrasoon", "bijv. 24 cm", "afstand tot een voorwerp"),
+        ("Trackingsensoren", "0 of 1", "digitaal: zwart of wit"),
+        ("Lichtsensoren", "0 … 65535", "analoog: veel tussenwaarden")]
 x = 0.8
 for h, v, b in sens:
     box(s, x, 3.8, 3.8, 2.3, GREY)
@@ -73,9 +73,9 @@ strip_empty(s)
 s = new(L_TITLE_ONLY, "Leerdoelen van vandaag",
         "Het doel is niet alleen sensoren uitlezen, maar vooral: de robot laten reageren op wat hij meet.")
 card(s, 0.8, 1.7, 5.7, 4.4, "Je kunt…", [
-    "• uitleggen wat een sensor is", "• lichtsensoren uitlezen (ADC)",
-    "• afstand meten met de ultrasone sensor", "• een lijn herkennen met de trackingsensoren",
-    "• de robot laten reageren op een sensor"], fill=LILAC_T, size=19)
+    "• uitleggen wat een sensor is", "• afstand meten met de ultrasone sensor",
+    "• een lijn herkennen met de trackingsensoren", "• de robot laten reageren op een sensor",
+    "• extra: lichtsensoren uitlezen (ADC)"], fill=LILAC_T, size=19)
 card(s, 6.9, 1.7, 5.7, 4.4, "Herhaling uit les 2", [
     [("while True:", {"font": "Courier New", "bold": True, "color": RED}), ("  steeds opnieuw meten", {})],
     [("if / else", {"font": "Courier New", "bold": True, "color": RED}), ("  beslissen op basis van de meting", {})],
@@ -88,34 +88,8 @@ website(["Open de website (link hieronder)", "Kies in het menu links Les 5",
         "Laat de website zien. Wijs op de animaties bij de ultrasone sensor en de trackingsensoren.", IMG_SITE)
 
 # ================================================================ DEEL 1
-deel(L_DEEL_A, "Deel 1", "Licht en afstand meten",
-     "Start deel 1 (12:45). Robot klaarzetten, Thonny verbonden. Telefoon met zaklamp bij de hand.")
-
-# ---------------------------------------------------------------- lichtsensoren
-s = new(L_TITLE_ONLY, "Lichtsensoren: hoe licht is het?",
-        "Just-in-time uitleg (±4 min). Een fotoweerstand verandert met de hoeveelheid licht. De ADC (analoog-digitaal-omzetter)\n"
-        "maakt daar een getal van tussen 0 en 65535.\n"
-        "ADC(27) en ADC(26) zijn de aansluitingen van de twee lichtsensoren.")
-pic(s, IMG + "lightsensor1.jpg", 0.8, 1.7, 1.9, 2.1)
-pic(s, IMG + "lightsensor2.jpg", 2.9, 1.7, 1.9, 2.1)
-# schaal
-text(s, 0.8, 4.05, 4.0, 0.4, "Wat geeft de sensor terug?", size=16, bold=True, color=NAVY)
-bar = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(4.55), Inches(4.0), Inches(0.45))
-bar.fill.gradient(); bar.fill.gradient_angle = 0
-bar.fill.gradient_stops[0].color.rgb = BLACK; bar.fill.gradient_stops[1].color.rgb = RGBColor(0xFF, 0xE8, 0x80)
-bar.line.fill.background(); bar.shadow.inherit = False
-text(s, 0.8, 5.05, 2.0, 0.4, "0  donker", size=14, bold=True)
-text(s, 2.8, 5.05, 2.0, 0.4, "65535  licht", size=14, bold=True, align=PP_ALIGN.RIGHT)
-code(s, 5.2, 1.7, 7.4, "from machine import ADC\nimport time\n\nlight1 = ADC(27)     # lichtsensor 1\nlight2 = ADC(26)     # lichtsensor 2\n\nwhile True:\n    l1 = light1.read_u16()\n    l2 = light2.read_u16()\n    print(\"licht1:\", l1, \" licht2:\", l2)\n    time.sleep(0.5)", size=15)
-next_step(s, "opdracht lichtsensoren")
-strip_empty(s)
-
-doen("Aan de slag: licht meten", [
-    ("Opdracht  ", "Lees beide sensoren uit en schijn er met je telefoonlamp op"),
-    ("Onderzoek  ", "Wat is de waarde in het donker, in het lokaal en met de lamp?"),
-    ("Extra  ", "Print \"links is lichter\" of \"rechts is lichter\" met een if"),
-], "Opdracht lichtsensoren (±15 min). Laat ze hun meetwaarden noteren: die hebben ze nodig om een drempel te kiezen.",
-    foot="Lesmateriaal: les 5, Lichtsensoren")
+deel(L_DEEL_A, "Deel 1", "Afstand meten en botsing vermijden",
+     "Start deel 1 (12:45). Robot klaarzetten, Thonny verbonden. Een boek of tas als obstakel bij de hand.")
 
 # ---------------------------------------------------------------- ultrasoon
 s = new(L_TITLE_ONLY, "Ultrasone sensor: afstand meten",
@@ -215,13 +189,39 @@ next_step(s, "opdracht trackingsensoren")
 strip_empty(s)
 
 doen("Aan de slag: lijnen zien", [
-    ("Opdracht  ", "Lees de vier sensoren uit en beweeg de robot met de hand over de lijn"),
+    ("1  ", "Lees de vier sensoren uit en beweeg de robot met de hand over de lijn"),
     ("Kijk ook  ", "naar de ledjes boven op de robot"),
-    ("Uitdaging  ", "laat de robot zelf de lijn volgen (gebruik de tabel)"),
-    ("Of  ", "maak opdracht 3 af: obstakels ontwijken"),
-], "Opdracht tracking (±15 min) en daarna de uitdaging (tot ±15:30). Lijn volgen: begin langzaam (snelheid 80–120).\n"
-   "Studenten kiezen zelf: lijn volgen of obstakels ontwijken.",
+    ("2  ", "Next level: laat de robot zelf de lijn volgen (gebruik de tabel)"),
+    ("Klaar?  ", "extra: lichtsensoren, of maak opdracht 3 af"),
+], "Opdracht 1 (±15 min) en daarna lijn volgen (tot ±15:15). Begin langzaam (snelheid 80–120).\n"
+   "Lijn volgen is de belangrijkste vaardigheid voor de examenopdracht en voor les 6.",
     foot="Lesmateriaal: les 5, Trackingsensoren")
+
+# ---------------------------------------------------------------- lichtsensoren
+s = new(L_TITLE_ONLY, "Extra: lichtsensoren",
+        "Voor wie lijn volgen af heeft (±4 min uitleg, of laten lezen). Telefoon met zaklamp bij de hand. Een fotoweerstand verandert met de hoeveelheid licht. De ADC (analoog-digitaal-omzetter)\n"
+        "maakt daar een getal van tussen 0 en 65535.\n"
+        "ADC(27) en ADC(26) zijn de aansluitingen van de twee lichtsensoren.")
+pic(s, IMG + "lightsensor1.jpg", 0.8, 1.7, 1.9, 2.1)
+pic(s, IMG + "lightsensor2.jpg", 2.9, 1.7, 1.9, 2.1)
+# schaal
+text(s, 0.8, 4.05, 4.0, 0.4, "Wat geeft de sensor terug?", size=16, bold=True, color=NAVY)
+bar = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(0.8), Inches(4.55), Inches(4.0), Inches(0.45))
+bar.fill.gradient(); bar.fill.gradient_angle = 0
+bar.fill.gradient_stops[0].color.rgb = BLACK; bar.fill.gradient_stops[1].color.rgb = RGBColor(0xFF, 0xE8, 0x80)
+bar.line.fill.background(); bar.shadow.inherit = False
+text(s, 0.8, 5.05, 2.0, 0.4, "0  donker", size=14, bold=True)
+text(s, 2.8, 5.05, 2.0, 0.4, "65535  licht", size=14, bold=True, align=PP_ALIGN.RIGHT)
+code(s, 5.2, 1.7, 7.4, "from machine import ADC\nimport time\n\nlight1 = ADC(27)     # lichtsensor 1\nlight2 = ADC(26)     # lichtsensor 2\n\nwhile True:\n    l1 = light1.read_u16()\n    l2 = light2.read_u16()\n    print(\"licht1:\", l1, \" licht2:\", l2)\n    time.sleep(0.5)", size=15)
+next_step(s, "opdracht lichtsensoren")
+strip_empty(s)
+
+doen("Aan de slag: licht meten", [
+    ("Opdracht  ", "Lees beide sensoren uit en schijn er met je telefoonlamp op"),
+    ("Onderzoek  ", "Wat is de waarde in het donker, in het lokaal en met de lamp?"),
+    ("Extra  ", "Print \"links is lichter\" of \"rechts is lichter\" met een if"),
+], "Extra opdracht lichtsensoren (±15 min). Laat ze hun meetwaarden noteren: die hebben ze nodig om een drempel te kiezen.",
+    foot="Lesmateriaal: les 5, Lichtsensoren (extra)")
 
 # ---------------------------------------------------------------- hulpkaart
 s = new(L_TITLE_ONLY, "Hulpkaart: de sensor doet raar",
@@ -239,14 +239,14 @@ strip_empty(s)
 # ---------------------------------------------------------------- afsluiting
 s = new(L_TITLE_ONLY, "Afsluiting: wat kun je nu?",
         "Afsluiting (15:30, ±10 min). Laat een robot zien die obstakels ontwijkt en een die een lijn volgt.\n"
-        "Vooruitblik: in les 6 maak je je eigen robot-werktuig. Schakelaar op OFF.")
-checklist(s, 0.8, 1.75, ["Uitleggen wat een sensor is", "Licht meten met de ADC", "Afstand meten met ultrasoon",
-                         "Zwart en wit zien met tracking", "Meten → beslissen → doen", "Een robot die zelf reageert"])
+        "Vooruitblik: in les 6 gebruik je een robot-werktuig om een vat te verplaatsen. Schakelaar op OFF.")
+checklist(s, 0.8, 1.75, ["Uitleggen wat een sensor is", "Afstand meten met ultrasoon", "Zwart en wit zien met tracking",
+                         "Meten → beslissen → doen", "Een robot die zelf reageert", "Extra: licht meten met de ADC"])
 box(s, 6.9, 1.7, 5.7, 4.5, BLUE_T)
 text(s, 7.15, 1.85, 5.2, 0.5, "Volgende week: les 6", size=20, bold=True, color=NAVY)
-text(s, 7.15, 2.5, 5.2, 1.0, "Maak je eigen robot-werktuig", size=24, bold=True, color=RED)
-text(s, 7.15, 3.6, 5.2, 2.0, ["Je combineert alles wat je hebt geleerd:", "motoren, actoren en sensoren,",
-                              "in een eigen ontwerp."], size=17)
+text(s, 7.15, 2.5, 5.2, 1.0, "Een robot-werktuig gebruiken", size=24, bold=True, color=RED)
+text(s, 7.15, 3.6, 5.2, 2.0, ["Je verplaatst een vat met een schep", "langs de lijn: alles wat je hebt geleerd",
+                              "komt samen. De laatste oefening voor het examen."], size=17)
 strip_empty(s)
 
 afronden(OUT, "Vragen? Schakelaar op OFF en de robot veilig opbergen.")

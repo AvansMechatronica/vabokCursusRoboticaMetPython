@@ -37,7 +37,7 @@ Welkom bij de VABOK cursus Robotica met Python
 
 Deze workshop is ontwikkeld door:
 
-+ Opleinding Mechatronica
++ Opleiding Mechatronica
 + Avans Academie voor Technologie en Innovatie (ATIx)
 
 License

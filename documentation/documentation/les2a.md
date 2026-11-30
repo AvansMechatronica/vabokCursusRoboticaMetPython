@@ -57,7 +57,7 @@ In deze les gebruiken we <a href="https://www.online-python.com/" target="_blank
 Maak eerst het linker scherm met de titel `main.py` geheel leeg
 :::
 
-Het scherm van `online-python`ziet er ongeveer als volgt uit
+Het scherm van `online-python` ziet er ongeveer als volgt uit
 ![image](../images/online_python.png)
 
 **Stap 4:** Typ het volgende in de editor:
@@ -107,7 +107,7 @@ print(100)
 
 ## Variabelen: Informatie opslaan
 
-Een **variabel** is als een doosje waar je informatie in kunt stoppen om later te gebruiken. Je geeft het doosje een naam, zodat je er gemakkelijk naar kunt verwijzen.
+Een **variabele** is als een doosje waar je informatie in kunt stoppen om later te gebruiken. Je geeft het doosje een naam, zodat je er gemakkelijk naar kunt verwijzen.
 
 ### Voorbeeld:
 ```python
@@ -206,16 +206,16 @@ d = True              # Dit is een...?
 
 **3.2** Maak je eigen variabelen:
 ```python
-# Maak een string variabele
+# Maak een stringvariabele
 favoriet_eten = "..."
 
-# Maak een integer variabele
+# Maak een integervariabele
 aantal_hobby = ...
 
-# Maak een float variabele
+# Maak een floatvariabele
 gemiddeld_cijfer = ...
 
-# Maak een boolean variabele
+# Maak een booleanvariabele
 heeft_stage = ...
 ```
 

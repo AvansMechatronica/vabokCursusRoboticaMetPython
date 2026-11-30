@@ -10,4 +10,4 @@ In deze cursus maken we gebruik van de volgende software:
 
 Zorg ervoor dat je deze software installeert en configureert voordat je aan de cursus begint.
 
-Je unt ook een online Python IDE gebruiken: [online-python](https://www.online-python.com/)
+Je kunt ook een online Python IDE gebruiken: [online-python](https://www.online-python.com/)

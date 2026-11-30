@@ -314,11 +314,11 @@ Maak een vloeiend kleurverloop tussen twee LEDs.
 
 **Voorbeeld:**
 ```python
-# Gradient van rood naar blauw over alle 8 LEDs
+# Kleurverloop van rood naar blauw over alle 8 LEDs
 pixels.set_pixel_line_gradient(0, 7, 255, 0, 0, 0, 0, 255)
 pixels.show()
 
-# Gradient van groen naar geel
+# Kleurverloop van groen naar geel
 pixels.set_pixel_line_gradient(0, 7, 0, 255, 0, 255, 255, 0)
 pixels.show()
 ```
@@ -391,7 +391,7 @@ Roteer alle LEDs een aantal posities naar links.
 
 **Voorbeeld:**
 ```python
-# Maak een lopend licht effect
+# Maak een lopend lichteffect
 while True:
     pixels.rotate_left(1)
     pixels.show()
@@ -415,7 +415,7 @@ Roteer alle LEDs een aantal posities naar rechts.
 
 **Voorbeeld:**
 ```python
-# Maak een lopend licht effect (andere kant op)
+# Maak een lopend lichteffect (andere kant op)
 while True:
     pixels.rotate_right(1)
     pixels.show()
@@ -711,7 +711,7 @@ while x > -len(tekst) * 8:  # 8 pixels per karakter
     oled.fill(0)
     oled.text(tekst, x, 12)
     oled.show()
-    x -= 2  # Scroll snelheid
+    x -= 2  # Scrollsnelheid
     time.sleep(0.05)
 ```
 
@@ -962,7 +962,7 @@ import time
 Motor = pico_car()
 pixels = ws2812b(8, 0)
 
-# Lijnvolg sensoren (GPIO 2-5)
+# Lijnvolgsensoren (GPIO 2-5)
 sensor_L = Pin(2, Pin.IN)
 sensor_ML = Pin(3, Pin.IN)
 sensor_MR = Pin(4, Pin.IN)

@@ -13,9 +13,9 @@ titel("4: Programmeren van actoren",
 
 agenda([
     ("12:30  ", "Introductie en terugblik"),
-    ("12:45  ", "Motoren (opdracht 1 en 2)"),
-    ("13:15  ", "LED"),
-    ("13:35  ", "OLED-display"),
+    ("12:45  ", "Motoren: opwarmer"),
+    ("13:00  ", "LED"),
+    ("13:25  ", "OLED-display"),
     ("14:00  ", "Pauze"),
     ("14:15  ", "Buzzer en functies"),
     ("14:50  ", "Alles combineren + NeoPixels (next level)"),
@@ -92,7 +92,7 @@ deel(L_DEEL_A, "Deel 1", "Motoren, LED en display",
 # ---------------------------------------------------------------- motoren
 s = new(L_TITLE_ONLY, "Motoren: een reeks bewegingen",
         "Korte herhaling (±3 min). Een programma is een reeks opdrachten die van boven naar beneden wordt uitgevoerd.\n"
-        "time.sleep() bepaalt hoe lang een beweging duurt. Bij opdracht 2 schrijven ze een eigen 'choreografie'.\n"
+        "time.sleep() bepaalt hoe lang een beweging duurt. In de opwarmer schrijven ze dit programma zelf: het is de basis voor LED, display en buzzer.\n"
         "Veiligheid: robot op de grond of vasthouden.")
 _, y2 = code(s, 0.8, 1.7, 6.2, "from pico_car import pico_car\nimport time\n\nMotor = pico_car()\n\nMotor.Car_Run(255, 255)   # vooruit\ntime.sleep(3)             # 3 seconden\nMotor.Car_Run(255, 120)   # bocht rechts\ntime.sleep(2)\nMotor.Car_Stop()", size=15)
 uitleg_rijen(s, 7.3, 1.7, 5.3, [
@@ -101,14 +101,14 @@ uitleg_rijen(s, 7.3, 1.7, 5.3, [
     ("Car_Run(255, 120)", "links sneller: bocht naar rechts"),
     ("Car_Stop()", "stoppen; ook tussendoor, met sleep"),
 ])
-next_step(s, "opdracht 1 en 2: motoren")
+next_step(s, "opwarmer: motoren")
 strip_empty(s)
 
-doen("Aan de slag: motoren", [
-    ("1  ", "Experimenteer met snelheden en richtingen"),
-    ("2  ", "3 s vooruit, 2 s bocht rechts, 3 s vooruit, 2 s stop, 5 s achteruit, stop"),
+doen("Aan de slag: opwarmer motoren", [
+    ("Opwarmer  ", "3 s vooruit, 2 s bocht naar rechts, stop"),
+    ("Of  ", "gebruik je programma van les 3, opdracht 1"),
     ("Tip: ", "zet bij elke stap een # comment"),
-], "Opdrachten motoren (±25 min). Robot op de grond. Wie snel klaar is: maak de route mooier of korter.",
+], "Opwarmer motoren (±5–10 min). Robot op de grond. Dit programma breiden ze straks uit met de LED, het display en de buzzer.",
     foot="Lesmateriaal: les 4, Motoren")
 
 # ---------------------------------------------------------------- LED
@@ -189,7 +189,7 @@ strip_empty(s)
 
 # ---------------------------------------------------------------- functies
 s = new(L_TITLE_ONLY, "Nieuw: een eigen functie met def",
-        "Just-in-time uitleg (±5 min). Het muziekvoorbeeld in de handleiding gebruikt def music(). Een functie is een blokje code met een naam\n"
+        "Just-in-time uitleg (±5 min). De handleiding begint met def piep(); het liedje met def music() is een extra. Een functie is een blokje code met een naam\n"
         "dat je zo vaak kunt aanroepen als je wilt. Net als print(), maar dan zelfgemaakt.\n"
         "Laat zien: definiëren (def) doet nog niets; pas aanroepen (piep()) voert de code uit.")
 code(s, 0.8, 1.7, 6.2, "def piep():\n    BZ.freq(1000)\n    BZ.duty_u16(500)\n    time.sleep(0.2)\n    BZ.duty_u16(0)\n\n# gebruiken:\nMotor.Car_Run(200, 200)\npiep()\ntime.sleep(2)\nMotor.Car_Stop()\npiep()\npiep()", size=15)
@@ -201,8 +201,9 @@ next_step(s, "opdracht buzzer")
 strip_empty(s)
 
 doen("Aan de slag: buzzer", [
-    ("1  ", "Speel het liedje uit de handleiding af (functie music)"),
-    ("2  ", "Opdracht: piepje als de robot gaat rijden en als hij stopt"),
+    ("1  ", "Schrijf de functie piep() en roep hem twee keer aan"),
+    ("2  ", "Opdracht: piep() als de robot gaat rijden en als hij stopt"),
+    ("Extra  ", "Speel het liedje af met music() (lijst met tonen, les 2b)"),
     ("Extra  ", "Maak een eigen functie, bijvoorbeeld sirene() of toeter()"),
 ], "Opdracht buzzer (±20 min). Laat studenten de functie piep() zelf schrijven in plaats van overtypen.",
     foot="Lesmateriaal: les 4, Buzzer")
@@ -259,8 +260,8 @@ checklist(s, 0.8, 1.75, ["Motoren in een reeks bewegingen", "LED aan en uit", "T
 box(s, 6.9, 1.7, 5.7, 4.5, BLUE_T)
 text(s, 7.15, 1.85, 5.2, 0.5, "Volgende week: sensoren", size=20, bold=True, color=NAVY)
 y = 2.55
-for h_, b in [("Lichtsensoren", "hoe licht is het?"), ("Ultrasoon", "hoe ver is de muur?"),
-              ("Trackingsensoren", "zie ik een zwarte lijn?")]:
+for h_, b in [("Ultrasoon", "hoe ver is de muur?"), ("Trackingsensoren", "zie ik een zwarte lijn?"),
+              ("Lichtsensoren", "hoe licht is het? (extra)")]:
     circle_num(s, 7.15, y, "→", fill=RED, d=0.45, size=14)
     text(s, 7.8, y - 0.05, 4.6, 0.55, [[(h_ + "  ", {"bold": True}), (b, {})]], size=17, anchor=MSO_ANCHOR.MIDDLE)
     y += 0.8
