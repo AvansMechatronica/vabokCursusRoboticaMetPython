@@ -25,7 +25,7 @@ Welkom bij de VABOK cursus Robotica met Python
    documentation/les4.md
    documentation/les5.md
    documentation/les6.md
-   documentation/les7.md
+   documentation/les7_orig.md
    documentation/les8.md
    documentation/les9.md
    documentation/les10.md
