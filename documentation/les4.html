@@ -1,0 +1,496 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les 4: Programmeren van actoren &mdash; Avans: VABOK cursus Robotica met Python 0.1 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=a57088fb"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Les 5: Programmeren van sensoren" href="les5.html" />
+    <link rel="prev" title="Les 3: Bouw en programmeer je eerste robot" href="les3.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Avans: VABOK cursus Robotica met Python
+              <img src="../_static/AvansYonder.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="inleiding.html">Disclaimer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inleiding.html#inleiding">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="robbie.html">Virtuele assistent Robbie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les1.html">Les 1: Bedrijfsbezoek Hoppenbrouwers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les2a.html">Les 2a: Introductie in Python programmeren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les2b.html">Les 2b: Interactief programmeren met Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les3.html">Les 3: Bouw en programmeer je eerste robot</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Les 4: Programmeren van actoren</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#de-microcontroller-de-raspberry-pi-pico-2">De microcontroller: de Raspberry Pi Pico 2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#programmeren-via-usb">Programmeren via USB</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#motoren">Motoren</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opwarmer-5-minuten">Opwarmer (±5 minuten)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#led">LED</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opdracht">Opdracht</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#display">Display</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Opdracht</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#buzzer">Buzzer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nieuw-een-eigen-functie-met-def">Nieuw: een eigen functie met <code class="docutils literal notranslate"><span class="pre">def</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Opdracht</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extra-een-liedje-afspelen">Extra: een liedje afspelen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extra-opdracht">Extra opdracht</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#next-level-neopixels">Next Level: NeoPixels</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="les5.html">Les 5: Programmeren van sensoren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les6.html">Les 6: Gebruik een robot-werktuig</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les7_orig.html">Les 7: Introductie van de examenopdracht</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les8.html">Les 8: Werkende examenopdracht robotica in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les9.html">Les 9: Criterium gericht interview (CGI)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="les10.html">Les 10: Oplevering en presentatie van je robotproject</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pico_car_functies.html">Pico Car Bibliotheek - Functie Referentie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="referenties.html">Referenties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="docent_handleiding.html">Docent Handleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="planning2026-2027.html">Planning studiejaar 2026-2027</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Avans: VABOK cursus Robotica met Python</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Les 4: Programmeren van actoren</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/les4.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="les-4-programmeren-van-actoren">
+<h1>Les 4: Programmeren van actoren<a class="headerlink" href="#les-4-programmeren-van-actoren" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>De presentatie van deze les: <a class="reference download internal" download="" href="../_downloads/ecce780ac4388c0bee1c08bd04194083/les4.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Les</span> <span class="pre">4</span> <span class="pre">–</span> <span class="pre">presentatie</span> <span class="pre">(PDF)</span></code></a></p>
+</div>
+<p>Een actor is een apparaat dat signalen van een computer of microcontroller omzet in fysieke acties, zoals beweging of lichtsignalen af te geven. Op de pico-robot zijn verschillende actoren aanwezig die je kunt programmeren om je robot te laten bewegen en reageren op de omgeving.</p>
+<section id="de-microcontroller-de-raspberry-pi-pico-2">
+<h2>De microcontroller: de Raspberry Pi Pico 2<a class="headerlink" href="#de-microcontroller-de-raspberry-pi-pico-2" title="Link to this heading"></a></h2>
+<p>Het brein van de pico-robot is een <strong>Raspberry Pi Pico 2</strong>. Dat is een <em>microcontroller</em>: een complete kleine computer op één chip (de RP2350). Hij bestaat uit drie delen:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Onderdeel</p></th>
+<th class="head"><p>Op de Pico 2</p></th>
+<th class="head"><p>Wat doet het?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CPU</strong> (processor)</p></td>
+<td><p>2 rekenkernen, 150 MHz</p></td>
+<td><p>Voert je programma regel voor regel uit, ruim 100 miljoen stappen per seconde.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>RAM</strong> (werkgeheugen)</p></td>
+<td><p>520 kB</p></td>
+<td><p>Bewaart je variabelen terwijl het programma draait. Leeg na uitzetten.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Flash</strong> (opslag)</p></td>
+<td><p>4 MB</p></td>
+<td><p>Bewaart bestanden, ook zonder stroom: MicroPython, <code class="docutils literal notranslate"><span class="pre">pico_car.py</span></code> en <code class="docutils literal notranslate"><span class="pre">main.py</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>I/O-pinnen</strong></p></td>
+<td><p>GP0 t/m GP28</p></td>
+<td><p>De pootjes waarmee de chip met de buitenwereld praat: aan/uit, PWM, ADC en I2C.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Aan die pinnen zitten de sensoren (input, les 5) en de actoren (output, deze les). Elk robotprogramma doet steeds hetzelfde rondje: <strong>input lezen → beslissen → output sturen</strong>.</p>
+<p><img alt="Pinout van de Raspberry Pi Pico" src="../_images/pico-pinout.png" /></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Onderdeel</p></th>
+<th class="head"><p>Pin(nen)</p></th>
+<th class="head"><p>Soort</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ultrasone sensor</p></td>
+<td><p>GP0 (Trig), GP1 (Echo)</p></td>
+<td><p>input</p></td>
+</tr>
+<tr class="row-odd"><td><p>Trackingsensoren</p></td>
+<td><p>GP2 – GP5</p></td>
+<td><p>input</p></td>
+</tr>
+<tr class="row-even"><td><p>Lichtsensoren</p></td>
+<td><p>GP26, GP27 (ADC)</p></td>
+<td><p>input</p></td>
+</tr>
+<tr class="row-odd"><td><p>NeoPixels</p></td>
+<td><p>GP6</p></td>
+<td><p>output</p></td>
+</tr>
+<tr class="row-even"><td><p>Motoren</p></td>
+<td><p>GP10 – GP13 (PWM)</p></td>
+<td><p>output</p></td>
+</tr>
+<tr class="row-odd"><td><p>OLED-display</p></td>
+<td><p>GP14 (SDA), GP15 (SCL), I2C</p></td>
+<td><p>output</p></td>
+</tr>
+<tr class="row-even"><td><p>Buzzer</p></td>
+<td><p>GP22 (PWM)</p></td>
+<td><p>output</p></td>
+</tr>
+<tr class="row-odd"><td><p>LED</p></td>
+<td><p>GP25</p></td>
+<td><p>output</p></td>
+</tr>
+</tbody>
+</table>
+<section id="programmeren-via-usb">
+<h3>Programmeren via USB<a class="headerlink" href="#programmeren-via-usb" title="Link to this heading"></a></h3>
+<p>Op de Pico staat <strong>MicroPython</strong>: een programma (firmware) dat Python-regels begrijpt en uitvoert. Thonny op je laptop stuurt je code als tekst via de USB-kabel naar de Pico; dezelfde kabel geeft ook stroom.</p>
+<ul class="simple">
+<li><p><strong>Run (F5)</strong>: de code komt in het RAM en wordt meteen uitgevoerd. Wat je met <code class="docutils literal notranslate"><span class="pre">print()</span></code> afdrukt, gaat via USB terug naar de Shell in Thonny.</p></li>
+<li><p><strong>Opslaan op de Pico</strong>: het bestand komt in het flashgeheugen. Een bestand met de naam <code class="docutils literal notranslate"><span class="pre">main.py</span></code> start automatisch bij het aanzetten, ook op batterijen zonder laptop.</p></li>
+</ul>
+</section>
+</section>
+<section id="motoren">
+<h2>Motoren<a class="headerlink" href="#motoren" title="Link to this heading"></a></h2>
+<p>De pico-robot heeft twee motoren die de wielen aandrijven. Je kunt deze motoren programmeren om vooruit, achteruit, links of rechts te bewegen. Hier is een voorbeeld van hoe je de motoren kunt aansturen:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Importeer de pico_car-bibliotheek</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pico_car</span><span class="w"> </span><span class="kn">import</span> <span class="n">pico_car</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="c1"># Maak een Motor-object aan</span>
+<span class="n">Motor</span> <span class="o">=</span> <span class="n">pico_car</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Robot start met bewegen!&quot;</span><span class="p">)</span>
+
+<span class="c1"># Auto vooruit, parameter (snelheid linkermotor, snelheid rechtermotor)</span>
+<span class="c1"># Snelheid kan tussen 0-255 zijn</span>
+<span class="n">Motor</span><span class="o">.</span><span class="n">Car_Run</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span>
+
+<span class="c1"># Wacht 5 seconden</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># Stop de auto</span>
+<span class="n">Motor</span><span class="o">.</span><span class="n">Car_Stop</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Robot gestopt!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>De uitleg van dit Python-programma vind je in de <a class="reference internal" href="les3_eerste_robot_programma.html"><span class="std std-doc">Motor Code Uitleg</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>De robot gaat rijden!!! Plaats de robot op een open oppervlak voordat je dit programma uitvoert, of houd de robot vast terwijl je het programma uitvoert.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-text">Hoe werkt het? Snelheid met PWM en richting met een H-brug</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>PWM (pulsbreedtemodulatie).</strong> Een pin van de Pico kan alleen aan (3,3 V) of uit (0 V). Om een motor half zo snel te laten draaien, zet de Pico de motor heel snel aan en uit: 1000 keer per seconde (1000 Hz). Het deel van de tijd dat het signaal aan is, heet de <em>duty cycle</em>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Snelheid in <code class="docutils literal notranslate"><span class="pre">Car_Run</span></code></p></th>
+<th class="head"><p>Duty cycle</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>0 %</p></td>
+<td><p>motor staat stil</p></td>
+</tr>
+<tr class="row-odd"><td><p>128</p></td>
+<td><p>±50 %</p></td>
+<td><p>ongeveer halve snelheid</p></td>
+</tr>
+<tr class="row-even"><td><p>255</p></td>
+<td><p>100 %</p></td>
+<td><p>volle snelheid</p></td>
+</tr>
+</tbody>
+</table>
+<p class="sd-card-text">De motor is te traag om elk pulsje te volgen en reageert op het gemiddelde: hoe langer aan, hoe sneller.</p>
+<p class="sd-card-text"><strong>H-brug.</strong> De pin zelf levert te weinig stroom voor een motor. Daarom zit er een motordriver (H-brug) tussen: vier schakelaars rond de motor. Zijn de ene twee schakelaars dicht, dan loopt de stroom van links naar rechts door de motor en draait hij vooruit. Zijn de andere twee dicht, dan loopt de stroom andersom en draait hij achteruit. Elke motor heeft daarom twee pinnen (GP10 – GP13): één pin krijgt het PWM-signaal, de andere blijft uit. Welke van de twee bepaalt de richting.</p>
+</div>
+</details><section id="opwarmer-5-minuten">
+<h3>Opwarmer (±5 minuten)<a class="headerlink" href="#opwarmer-5-minuten" title="Link to this heading"></a></h3>
+<p>De motoren ken je al uit les 3. Schrijf kort een programma dat de robot:</p>
+<ul class="simple">
+<li><p>3 seconden vooruit laat rijden</p></li>
+<li><p>2 seconden een bocht naar rechts laat maken (door de linker motor sneller te laten draaien dan de rechter)</p></li>
+<li><p>laat stoppen</p></li>
+</ul>
+<p>Je kunt ook je programma van les 3, opdracht 1 gebruiken. Dit motorprogramma breid je in de volgende opdrachten uit met de LED, het display en de buzzer.</p>
+</section>
+</section>
+<section id="led">
+<h2>LED<a class="headerlink" href="#led" title="Link to this heading"></a></h2>
+<p>Op de pico-robot is ook een lampje aanwezig. We noemen zo’n lampje een LED (Light Emitting Diode). Je kunt deze LED aan- en uitzetten met je programma. Hier is een voorbeeld:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">machine</span> 
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span> 
+<span class="n">led_onboard</span> <span class="o">=</span> <span class="n">machine</span><span class="o">.</span><span class="n">Pin</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="n">machine</span><span class="o">.</span><span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>
+
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span> 
+    <span class="c1"># Zet de LED aan</span>
+    <span class="n">led_onboard</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> 
+    <span class="c1"># Wacht 1 seconde</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> 
+    <span class="c1"># Zet de LED uit</span>
+    <span class="n">led_onboard</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> 
+    <span class="c1"># Wacht 1 seconde</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-text">Hoe werkt het? Een LED aan- en uitzetten</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Pin(25,</span> <span class="pre">Pin.OUT)</span></code> maakt van GP25 een uitgang. Met <code class="docutils literal notranslate"><span class="pre">value(1)</span></code> zet de Pico 3,3 V op de pin en loopt er stroom door de LED, die dan licht geeft. Met <code class="docutils literal notranslate"><span class="pre">value(0)</span></code> is de pin 0 V en is de LED uit. Een weerstand in serie begrenst de stroom, zodat de LED niet doorbrandt.</p>
+<p class="sd-card-text">Een LED is een <em>diode</em>: de stroom kan er maar in één richting door. Daarom heeft een losse LED een lang (+) en een kort (−) pootje.</p>
+</div>
+</details><p>De uitleg van dit Python-programma vind je in de <a class="reference internal" href="les4_uitleg_led.html"><span class="std std-doc">LED Code Uitleg</span></a>.</p>
+<section id="opdracht">
+<h3>Opdracht<a class="headerlink" href="#opdracht" title="Link to this heading"></a></h3>
+<p>Breid het programma van de motoren uit door de LED aan te zetten wanneer de robot vooruit rijdt en uit te zetten wanneer de robot stopt.</p>
+</section>
+</section>
+<section id="display">
+<h2>Display<a class="headerlink" href="#display" title="Link to this heading"></a></h2>
+<p>Op de pico-robot zit ook een klein schermpje, een OLED-display. OLED staat voor “Organic Light Emitting Diode”. Je kent misschien de term wel van de OLED-tv, deze werkt volgens hetzelfde principe. Je kunt hier tekst en eenvoudige afbeeldingen op weergeven. Hier is een voorbeeld van hoe je het OLED-display kunt gebruiken:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">I2C</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pico_car</span><span class="w"> </span><span class="kn">import</span> <span class="n">SSD1306_I2C</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="c1"># Stel de I2C-pinnen in</span>
+<span class="n">i2c</span> <span class="o">=</span> <span class="n">I2C</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">scl</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">15</span><span class="p">),</span> <span class="n">sda</span><span class="o">=</span><span class="n">Pin</span><span class="p">(</span><span class="mi">14</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="mi">100000</span><span class="p">)</span>
+<span class="c1"># Initialiseer OLED</span>
+<span class="n">oled</span> <span class="o">=</span> <span class="n">SSD1306_I2C</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">i2c</span><span class="p">)</span>
+<span class="c1"># Toon &quot;Hello&quot; op OLED op positie 0,0</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">&quot;Hello&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Toon &quot;World&quot; op OLED op positie 0,10</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">&quot;World&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># Toon pixel op positie 100,30</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">pixel</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">oled</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-text">Hoe werkt het? Het display praat via I2C</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Het OLED-scherm heeft 128 × 64 pixels en is aangesloten via <strong>I2C</strong>: een bus met maar twee draden.</p>
+<ul class="simple">
+<li><p><strong>SCL</strong> (GP15) is de klok: bij elke tik wordt één bit verstuurd.</p></li>
+<li><p><strong>SDA</strong> (GP14) is de datalijn: de bits zelf, 0 of 1.</p></li>
+</ul>
+<p class="sd-card-text">Elk apparaat op de bus heeft een adres; het display luistert naar adres <code class="docutils literal notranslate"><span class="pre">0x3C</span></code>. Daardoor kunnen meerdere apparaten dezelfde twee draden delen.</p>
+<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">oled.text()</span></code> en <code class="docutils literal notranslate"><span class="pre">oled.pixel()</span></code> tekenen eerst alleen in het werkgeheugen van de Pico (het <em>framebuffer</em>). Pas <code class="docutils literal notranslate"><span class="pre">oled.show()</span></code> stuurt het hele beeld via I2C naar het scherm. Vergeet je <code class="docutils literal notranslate"><span class="pre">show()</span></code>, dan zie je dus niets.</p>
+</div>
+</details><p>De uitleg van dit Python-programma vind je in de <a class="reference internal" href="les4_uitleg_display.html"><span class="std std-doc">Display Code Uitleg</span></a>.</p>
+<section id="id1">
+<h3>Opdracht<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Programmeer een programma dat de tekst “Pico Robot” op het OLED-display toont wanneer de robot vooruit rijdt en “Stopped” wanneer de robot stopt.</p>
+</section>
+</section>
+<section id="buzzer">
+<h2>Buzzer<a class="headerlink" href="#buzzer" title="Link to this heading"></a></h2>
+<p>De pico-robot heeft ook een buzzer, een klein apparaatje dat geluid kan maken. Je kunt deze buzzer gebruiken om geluidssignalen te geven. We beginnen met een eenvoudig piepje:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">PWM</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="c1"># Stel de buzzerpin in</span>
+<span class="n">BZ</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">22</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">piep</span><span class="p">():</span>
+    <span class="n">BZ</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>        <span class="c1"># toonhoogte: 1000 Hz</span>
+    <span class="n">BZ</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>     <span class="c1"># geluid aan</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>      <span class="c1"># 0,2 seconde wachten</span>
+    <span class="n">BZ</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>       <span class="c1"># geluid uit</span>
+
+<span class="n">piep</span><span class="p">()</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">piep</span><span class="p">()</span>
+</pre></div>
+</div>
+<section id="nieuw-een-eigen-functie-met-def">
+<h3>Nieuw: een eigen functie met <code class="docutils literal notranslate"><span class="pre">def</span></code><a class="headerlink" href="#nieuw-een-eigen-functie-met-def" title="Link to this heading"></a></h3>
+<p>Met <code class="docutils literal notranslate"><span class="pre">def</span> <span class="pre">piep():</span></code> maak je een eigen <strong>functie</strong>: een stukje code met een naam. De regels die ingesprongen onder <code class="docutils literal notranslate"><span class="pre">def</span></code> staan, worden pas uitgevoerd als je de functie <strong>aanroept</strong> met <code class="docutils literal notranslate"><span class="pre">piep()</span></code>. Zo kun je hetzelfde piepje zo vaak gebruiken als je wilt, zonder de code steeds opnieuw te typen.</p>
+<div class="admonition note">
+<p class="admonition-title">Notitie</p>
+<p>Vergeet <code class="docutils literal notranslate"><span class="pre">BZ.duty_u16(0)</span></code> niet, anders blijft de buzzer piepen.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-text">Hoe werkt het? Geluid maken met de buzzer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Geluid is lucht die heen en weer trilt. De buzzer bevat een plaatje dat meetrilt met een PWM-signaal op GP22.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BZ.freq(1000)</span></code> bepaalt hoe vaak per seconde het plaatje trilt: <strong>1000 Hz</strong>. Een hogere frequentie geeft een hogere toon (440 Hz is de noot A).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">BZ.duty_u16(500)</span></code> zet het geluid aan. <code class="docutils literal notranslate"><span class="pre">BZ.duty_u16(0)</span></code> betekent dat het signaal altijd uit is: het plaatje trilt niet en de buzzer is stil.</p></li>
+</ul>
+<p class="sd-card-text">Bij de motor bepaalt de duty cycle de snelheid. Bij de buzzer is vooral de frequentie belangrijk: die bepaalt de toonhoogte.</p>
+</div>
+</details></section>
+<section id="id2">
+<h3>Opdracht<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Breid je motorprogramma uit: laat de robot een piepje geven met je functie <code class="docutils literal notranslate"><span class="pre">piep()</span></code> wanneer hij gaat rijden en wanneer hij stopt.</p>
+</section>
+<section id="extra-een-liedje-afspelen">
+<h3>Extra: een liedje afspelen<a class="headerlink" href="#extra-een-liedje-afspelen" title="Link to this heading"></a></h3>
+<p>Wil je meer? Met een lijst van tonen (zie les 2b, “Eén item uit een lijst halen”) kun je een heel liedje afspelen:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span><span class="p">,</span> <span class="n">PWM</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="c1"># Stel de buzzerpin in</span>
+<span class="n">BZ</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="mi">22</span><span class="p">))</span>
+<span class="n">BZ</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+<span class="c1"># Initialiseer muziek</span>
+<span class="n">CM</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">330</span><span class="p">,</span> <span class="mi">350</span><span class="p">,</span> <span class="mi">393</span><span class="p">,</span> <span class="mi">441</span><span class="p">,</span> <span class="mi">495</span><span class="p">,</span> <span class="mi">556</span><span class="p">,</span> <span class="mi">624</span><span class="p">]</span> 
+<span class="n">song</span> <span class="o">=</span> <span class="p">[</span><span class="n">CM</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="n">CM</span><span class="p">[</span><span class="mi">1</span><span class="p">],]</span>
+<span class="n">beat</span> <span class="o">=</span> <span class="p">[</span> <span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mi">1</span><span class="p">,]</span>
+<span class="c1"># Muziekfunctie   </span>
+<span class="k">def</span><span class="w"> </span><span class="nf">music</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Speelt liedje ...&#39;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">song</span><span class="p">)):</span>
+            <span class="n">BZ</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+            <span class="n">BZ</span><span class="o">.</span><span class="n">freq</span><span class="p">(</span><span class="n">song</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">beat</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> 
+            <span class="n">BZ</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.01</span><span class="p">)</span> 
+<span class="c1"># Speel muziek   </span>
+<span class="n">music</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Einde&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>De uitleg van dit Python-programma vind je in de <a class="reference internal" href="les4_uitleg_buzzer.html"><span class="std std-doc">Buzzer Code Uitleg</span></a>.</p>
+</section>
+<section id="extra-opdracht">
+<h3>Extra opdracht<a class="headerlink" href="#extra-opdracht" title="Link to this heading"></a></h3>
+<p>Maak een eigen functie, bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">sirene()</span></code> of <code class="docutils literal notranslate"><span class="pre">toeter()</span></code>, en gebruik die in je motorprogramma.</p>
+</section>
+<section id="next-level-neopixels">
+<h3>Next Level: NeoPixels<a class="headerlink" href="#next-level-neopixels" title="Link to this heading"></a></h3>
+<p>De pico-robot heeft ook een rijtje van 8 kleine 3 kleuren-leds, ook wel NeoPixels genoemd. Deze kleuren leds zitten aan de onderkant van de robot. Deze kunnen in verschillende kleuren oplichten. Hier is een voorbeeld van hoe je de NeoPixels kunt aansturen:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pico_car</span><span class="w"> </span><span class="kn">import</span> <span class="n">ws2812b</span>
+
+<span class="n">num_leds</span> <span class="o">=</span> <span class="mi">8</span>  <span class="c1"># Aantal NeoPixels</span>
+<span class="c1"># Pin waar NeoPixels zijn aangesloten</span>
+<span class="n">pixels</span> <span class="o">=</span> <span class="n">ws2812b</span><span class="p">(</span><span class="n">num_leds</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="c1"># Zet alle leds aan</span>
+<span class="n">pixels</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">pixels</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="c1"># Lopend lichteffect</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_leds</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_leds</span><span class="p">):</span>
+            <span class="c1">#pixel_nummer, rood, groen, blauw</span>
+            <span class="n">pixels</span><span class="o">.</span><span class="n">set_pixel</span><span class="p">(</span><span class="n">j</span><span class="p">,</span><span class="nb">abs</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="n">j</span><span class="p">)</span><span class="o">%</span><span class="mi">10</span><span class="p">,</span><span class="nb">abs</span><span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">3</span><span class="p">))</span><span class="o">%</span><span class="mi">10</span><span class="p">,</span><span class="nb">abs</span><span class="p">(</span><span class="n">i</span><span class="o">-</span><span class="p">(</span><span class="n">j</span><span class="o">+</span><span class="mi">6</span><span class="p">))</span><span class="o">%</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">pixels</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>De uitleg van dit Python-programma vind je in de <a class="reference internal" href="les4_uitleg_neopixel.html"><span class="std std-doc">NeoPixel Code Uitleg</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header sd-bg-info sd-bg-text-info">
+<span class="sd-summary-text">Hoe werkt het? Hoe maken NeoPixels kleuren?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Elke NeoPixel bevat drie kleine LED’s (rood, groen en blauw) en een eigen chipje. Door de drie kleuren te mengen maak je elke kleur: rood + groen = geel, alle drie vol = wit. Elke kleur heeft een waarde van 0 tot 255, bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">(255,</span> <span class="pre">0,</span> <span class="pre">0)</span></code> voor rood.</p>
+<p class="sd-card-text">Alle acht NeoPixels hangen achter elkaar aan <strong>één draad</strong> (GP6). De Pico stuurt een lange reeks bits: de eerste NeoPixel houdt de eerste 24 bits (3 kleuren × 8 bits) voor zichzelf en geeft de rest door aan de volgende. Pas bij <code class="docutils literal notranslate"><span class="pre">show()</span></code> gaat die reeks de draad op.</p>
+</div>
+</details></section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="les3.html" class="btn btn-neutral float-left" title="Les 3: Bouw en programmeer je eerste robot" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="les5.html" class="btn btn-neutral float-right" title="Les 5: Programmeren van sensoren" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Avans ATIx: Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
