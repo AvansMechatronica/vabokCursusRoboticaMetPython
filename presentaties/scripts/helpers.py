@@ -298,3 +298,143 @@ def afronden(out, notes_eind):
     prs.slides[len(prs.slides) - 1].notes_slide.notes_text_frame.text = notes_eind
     prs.save(out)
     print("saved", out, len(prs.slides), "slides")
+
+
+# ================================================================ techniek-dia's: lijnen, golven en animaties
+from pptx.enum.shapes import MSO_CONNECTOR
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+from pptx.oxml.ns import qn
+from lxml import etree as _etree
+
+
+def _pijlpunt(shape):
+    ln = shape.line._get_or_add_ln()
+    ln.append(ln.makeelement(qn("a:tailEnd"), {"type": "triangle", "w": "med", "len": "med"}))
+
+
+def lijn(slide, x1, y1, x2, y2, color=BLACK, w=2.0, pijl=False, dash=False):
+    c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    c.line.color.rgb = color
+    c.line.width = Pt(w)
+    if dash:
+        c.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+    if pijl:
+        _pijlpunt(c)
+    return c
+
+
+def polylijn(slide, pts, color=BLACK, w=2.0, pijl=False):
+    """Open lijn door de punten pts [(x, y), ...] in inches; één vorm, dus in één keer te animeren."""
+    fb = slide.shapes.build_freeform(Inches(pts[0][0]), Inches(pts[0][1]), scale=1.0)
+    fb.add_line_segments([(Inches(x), Inches(y)) for x, y in pts[1:]], close=False)
+    sh = fb.convert_to_shape()
+    sh.fill.background()
+    sh.line.color.rgb = color
+    sh.line.width = Pt(w)
+    sh.shadow.inherit = False
+    if pijl:
+        _pijlpunt(sh)
+    return sh
+
+
+def golf(slide, x, y, w, h, duty=0.5, n=4, color=NAVY, dikte=2.5, bits=None):
+    """Blokgolf (PWM-signaal) in kader (x, y, w, h). Met bits=[0, 1, ...] een datasignaal."""
+    top, bot = y, y + h
+    pts = [(x, bot)]
+    if bits is not None:
+        bw = w / len(bits); lvl = bot
+        for k, b in enumerate(bits):
+            nl = top if b else bot
+            if nl != lvl:
+                pts += [(x + k * bw, lvl), (x + k * bw, nl)]
+                lvl = nl
+        pts.append((x + w, lvl))
+    elif duty >= 1:
+        pts += [(x, top), (x + w, top)]
+    elif duty <= 0:
+        pts.append((x + w, bot))
+    else:
+        pw = w / n
+        for p in range(n):
+            x0 = x + p * pw
+            pts += [(x0, bot), (x0, top), (x0 + duty * pw, top), (x0 + duty * pw, bot)]
+        pts.append((x + w, bot))
+    return polylijn(slide, pts, color, dikte)
+
+
+def tandwiel(slide, x, y, d, fill=NAVY):
+    g = slide.shapes.add_shape(MSO_SHAPE.GEAR_9, Inches(x), Inches(y), Inches(d), Inches(d))
+    g.fill.solid(); g.fill.fore_color.rgb = fill; g.line.fill.background(); g.shadow.inherit = False
+    return g
+
+
+def lbox(slide, x, y, w, h, fill, label, color=WHITE, size=15, font=None, radius=0.12):
+    b = box(slide, x, y, w, h, fill, radius=radius)
+    tf = b.text_frame; tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(0.08); tf.margin_top = tf.margin_bottom = Inches(0.02)
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    for k, regel in enumerate(label.split("\n")):
+        p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.CENTER
+        r = p.add_run(); r.text = regel; r.font.size = Pt(size); r.font.bold = True; r.font.color.rgb = color
+        if font: r.font.name = font
+    return b
+
+
+_PNS = "http://schemas.openxmlformats.org/presentationml/2006/main"
+
+
+def animeer(slide, stappen):
+    """Voegt PowerPoint-animaties toe. stappen = lijst van klikken; elke klik is een lijst (vorm, soort, opties).
+    soort: 'in' (vervagen naar binnen), 'uit' (vervagen naar buiten), 'draai' (blijft draaien tot het einde van de dia).
+    opties: delay (ms, vanaf de klik), dur (ms), links=True (draai tegen de klok in)."""
+    ids = iter(range(3, 100000))
+    grp, bld, klikken = {}, [], []
+    for stap in stappen:
+        oid, iid = next(ids), next(ids)
+        effs = []
+        for k, (shp, soort, opt) in enumerate(stap):
+            spid = shp.shape_id
+            g = grp.get(spid, 0); grp[spid] = g + 1; bld.append((spid, g))
+            tgt = '<p:tgtEl><p:spTgt spid="%d"/></p:tgtEl>' % spid
+            dur = opt.get("dur", 2000 if soort == "draai" else 500)
+            eid, b1, b2 = next(ids), next(ids), next(ids)
+            if soort == "in":
+                attrs = 'presetID="10" presetClass="entr" presetSubtype="0"'
+                body = ('<p:set><p:cBhvr><p:cTn id="%d" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>%s'
+                        '<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'
+                        '<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="%d" dur="%d"/>%s</p:cBhvr></p:animEffect>') % (b1, tgt, b2, dur, tgt)
+            elif soort == "uit":
+                attrs = 'presetID="10" presetClass="exit" presetSubtype="0"'
+                body = ('<p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="%d" dur="%d"/>%s</p:cBhvr></p:animEffect>'
+                        '<p:set><p:cBhvr><p:cTn id="%d" dur="1" fill="hold"><p:stCondLst><p:cond delay="%d"/></p:stCondLst></p:cTn>%s'
+                        '<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="hidden"/></p:to></p:set>') % (b1, dur, tgt, b2, dur - 1, tgt)
+            elif soort == "draai":
+                attrs = 'presetID="8" presetClass="emph" presetSubtype="0" repeatCount="indefinite"'
+                by = -21600000 if opt.get("links") else 21600000
+                body = ('<p:animRot by="%d"><p:cBhvr><p:cTn id="%d" dur="%d" fill="hold"/>%s'
+                        '<p:attrNameLst><p:attrName>r</p:attrName></p:attrNameLst></p:cBhvr></p:animRot>') % (by, b1, dur, tgt)
+            else:
+                raise ValueError(soort)
+            node = "clickEffect" if k == 0 else "withEffect"
+            effs.append('<p:par><p:cTn id="%d" %s fill="hold" grpId="%d" nodeType="%s"><p:stCondLst><p:cond delay="%d"/></p:stCondLst>'
+                        '<p:childTnLst>%s</p:childTnLst></p:cTn></p:par>' % (eid, attrs, g, node, opt.get("delay", 0), body))
+        klikken.append('<p:par><p:cTn id="%d" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>'
+                       '<p:par><p:cTn id="%d" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>%s'
+                       '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>' % (oid, iid, "".join(effs)))
+    xml = ('<p:timing xmlns:p="%s"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+           '<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>%s</p:childTnLst></p:cTn>'
+           '<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
+           '<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+           '</p:childTnLst></p:cTn></p:par></p:tnLst><p:bldLst>%s</p:bldLst></p:timing>') % (
+        _PNS, "".join(klikken), "".join('<p:bldP spid="%d" grpId="%d" animBg="1"/>' % b for b in bld))
+    tim = _etree.fromstring(xml)
+    sld = slide._element
+    oud = sld.find(qn("p:timing"))
+    if oud is not None:
+        sld.remove(oud)
+    ext = sld.find(qn("p:extLst"))
+    if ext is not None:
+        ext.addprevious(tim)
+    else:
+        sld.append(tim)

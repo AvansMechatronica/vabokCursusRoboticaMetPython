@@ -8,6 +8,19 @@ Een sensor is een apparaat dat fysieke grootheden uit de omgeving meet en deze o
 
 Op de pico-robot zijn verschillende sensoren aanwezig die gebruikt kunnen worden om de omgeving te detecteren. In deze les leer je hoe je deze sensoren kunt programmeren en gebruiken in je robotprojecten.
 
+## Herhaling: de Pico leest sensoren
+In les 4 heb je gezien dat de **Raspberry Pi Pico 2** een microcontroller is: een CPU (2 kernen, 150 MHz), werkgeheugen (RAM, 520 kB), opslag (flash, 4 MB) en I/O-pinnen. Vandaag gebruiken we die pinnen als **ingang**. Een pin kan op drie manieren input lezen:
+
+| Manier | Wat leest de Pico? | Sensor | Pinnen |
+|---|---|---|---|
+| **Digitaal** | alleen 0 of 1 | trackingsensoren | GP2 – GP5 |
+| **ADC** (analoog) | een spanning van 0 – 3,3 V als getal van 0 tot 65535 | lichtsensoren | GP26, GP27 |
+| **Tijd meten** | hoe lang een puls duurt | ultrasone sensor | GP0 (Trig), GP1 (Echo) |
+
+Een **digitaal** signaal kent maar twee waarden: aan (1) of uit (0). Een **analoog** signaal kan alle waarden ertussen hebben, zoals de hoeveelheid licht. De ADC (Analog to Digital Converter) meet die spanning en maakt er een getal van: 0 V wordt 0, 3,3 V wordt 65535.
+
+Zie ook de [pinout van de Pico in les 4](les4.md).
+
 ## Ultrasonische sensor
 Een ultrasonische sensor meet de afstand tot een object door geluidsgolven uit te zenden en de tijd te meten die het duurt voordat het geluid terugkeert na het weerkaatsen op het object. Dit maakt het mogelijk om obstakels te detecteren en afstanden te meten, wat handig is voor navigatie en botsingsvermijding. Op de pico-robot is een ultrasonische sensor gemonteerd die kan worden gebruikt om afstanden te meten.
 ![image](../images/ultrasoonsensor.jpg)
@@ -29,6 +42,23 @@ while True:
     print("distance is", distance, "cm")
     time.sleep(1)
 ```
+:::{dropdown} Hoe werkt het? Afstand meten met een echo
+:color: info
+
+1. De Pico zet de **Trig**-pin (GP0) 10 microseconden aan.
+2. De sensor zendt dan 8 korte geluidspulsjes van 40 kHz uit. Dat is te hoog voor mensen om te horen.
+3. De **Echo**-pin (GP1) gaat aan en blijft aan totdat het geluid terug is na de weerkaatsing.
+4. De Pico meet hoe lang Echo aan was: de tijd **t**.
+
+Geluid gaat met ongeveer 343 m/s door de lucht, en legt de afstand heen én terug af. Daarom:
+
+**afstand = t × 343 m/s ÷ 2**
+
+Voorbeeld: t = 1,2 ms geeft 0,0012 × 343 / 2 = 0,206 m = **20,6 cm**.
+
+`Distance_accurate()` meet 5 keer en neemt het gemiddelde van de middelste metingen, zodat één foute meting weinig uitmaakt. Is er niets binnen bereik, dan geeft de functie `999` terug.
+:::
+
 De uitleg van dit Python-programma vind je in de [Ultrasoon Sensor Code Uitleg](les5_uitleg_code_ultrasoon_sensor.md).
 
 ### Opdracht 1
@@ -87,6 +117,16 @@ Het licht zal alleen zichtbaar zijn als de batterijen van de robot nog voldoende
 Dit kun je thuis ook doen met een afstandsbediening van een televisie: richt de afstandsbediening op de camera van je telefoon en druk op een knop. Je zult een lichtflits zien op het scherm van je telefoon, wat het infrarode licht van de afstandsbediening is. Zo kun je controleren of de batterijen van de afstandsbediening nog werken!
 :::
 
+
+:::{dropdown} Hoe werkt het? Een lijn zien met infrarood
+:color: info
+
+Elke trackingsensor heeft een infrarood-LED en een lichtsensor naast elkaar, die naar de grond kijken.
+* **Boven wit** kaatst veel licht terug naar de sensor. De sensor geeft **1**.
+* **Boven zwart** wordt het licht opgeslokt en komt er weinig terug. De sensor geeft **0**.
+
+Een chipje op de sensorprint vergelijkt de hoeveelheid licht met een grens en maakt er een digitaal signaal van. Daarom lees je de trackingsensoren met `Pin(..., Pin.IN)` en `value()`, en niet met de ADC.
+:::
 
 Hier is een voorbeeldcode om de trackingsensoren uit te lezen en de waarden op de console weer te geven:
 
@@ -169,6 +209,17 @@ while True:
     print("light2 is", LightS2)
     time.sleep(0.5)
 ```
+:::{dropdown} Hoe werkt het? Licht meten met een LDR
+:color: info
+
+De lichtsensor is een **LDR** (lichtgevoelige weerstand): hoe meer licht erop valt, hoe lager de weerstand. De LDR staat in serie met een vaste weerstand R tussen 3,3 V en GND. Zo'n schakeling heet een *spanningsdeler*. De spanning op het punt ertussen gaat naar de ADC-pin (GP26 of GP27).
+
+* **Donker**: de LDR heeft een hoge weerstand, er staat weinig spanning op de ADC-pin en `read_u16()` geeft een lage waarde.
+* **Licht**: de LDR heeft een lage weerstand, er staat meer spanning op de ADC-pin en de waarde is hoog.
+
+Welke getallen je precies krijgt, hangt af van de weerstanden en het licht in het lokaal. Meet daarom zelf welke waarde "donker" en welke "licht" is, voordat je een grens in je programma kiest.
+:::
+
 De uitleg van dit Python-programma vind je in de [Licht Sensor Code Uitleg](les5_uitleg_code_licht_sensor.md).
 
 ### Opdracht

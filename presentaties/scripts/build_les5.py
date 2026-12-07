@@ -6,6 +6,175 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "helpers.py")
 IMG = ROOT + "/documentation/images/"
 IMG_SITE = sys.argv[3]
 
+
+# ================================================================ techniek: "Hoe werkt het?"-dia's met animaties
+BLAUW = RGBColor(0x20, 0x60, 0xE0)
+
+
+def tech_microcontroller():
+    s = new(L_TITLE_ONLY, "Hoe werkt het? De Pico leest sensoren",
+            "Herhaling uit les 4 (±3 min), nu vanuit de sensoren bekeken.\n"
+            "Klik 1: de Pico 2 is een microcontroller: CPU (2 kernen, 150 MHz), RAM (520 kB, werkgeheugen) en flash (4 MB, bewaart main.py en pico_car.py). "
+            "Via de I/O-pinnen praat hij met de buitenwereld.\n"
+            "Klik 2: een pin kan op drie manieren input lezen. Digitaal: alleen 0 of 1 (trackingsensoren). "
+            "ADC: een spanning van 0 tot 3,3 V wordt een getal van 0 tot 65535 (lichtsensoren). "
+            "Tijd meten: hoe lang een puls duurt (ultrasoon, Echo-pin).\n"
+            "Klik 3: de sensoren op de robot en hun pinnen.\n"
+            "Klik 4: het vaste rondje van elk robotprogramma. Vandaag gaat het om de eerste stap: input lezen.")
+    box(s, 0.8, 1.65, 4.8, 4.45, NAVY, radius=0.05)
+    text(s, 0.95, 1.72, 4.5, 0.4, "Raspberry Pi Pico 2", size=16, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
+    pico = [lbox(s, 1.0, 2.25, 4.4, 0.95, RED, "CPU: 2 kernen, 150 MHz\nvoert je programma uit", size=14),
+            lbox(s, 1.0, 3.35, 2.15, 1.1, LILAC_T, "RAM  520 kB\nwerkgeheugen", color=NAVY, size=13),
+            lbox(s, 3.25, 3.35, 2.15, 1.1, LILAC_T, "Flash  4 MB\nmain.py bewaard", color=NAVY, size=13),
+            lbox(s, 1.0, 4.6, 4.4, 1.3, BLUE_T, "I/O-pinnen (GP0 – GP28)\nhier komen de sensoren binnen", color=NAVY, size=14)]
+    soorten = [("Digitaal\nleest 0 of 1", 1.75), ("ADC\n0 … 3,3 V → 0 … 65535", 3.2), ("Tijd meten\nhoe lang duurt een puls?", 4.65)]
+    sens = [("Tracking\nGP2 – GP5", 1.75), ("Licht\nGP26, GP27", 3.2), ("Ultrasoon\nGP0, GP1", 4.65)]
+    k2 = []
+    for lab, y in soorten:
+        k2.append(lbox(s, 6.15, y, 3.2, 1.2, GREY, lab, color=NAVY, size=14))
+        k2.append(lijn(s, 6.1, y + 0.6, 5.45, 5.25, color=RED, w=3, pijl=True))
+    k3 = []
+    for lab, y in sens:
+        k3.append(lbox(s, 10.0, y, 2.6, 1.2, RED_T, lab, color=NAVY, size=15))
+        k3.append(lijn(s, 9.95, y + 0.6, 9.4, y + 0.6, color=RED, w=3, pijl=True))
+    rondje = pill(s, 3.25, 6.3, 6.8, "input lezen  →  beslissen  →  output sturen  ↻", fill=RED)
+    animeer(s, [
+        [(sh, "in", {"delay": k * 200}) for k, sh in enumerate(pico)],
+        [(sh, "in", {"delay": k * 150}) for k, sh in enumerate(k2)],
+        [(sh, "in", {"delay": k * 150}) for k, sh in enumerate(k3)],
+        [(rondje, "in", {})],
+    ])
+    strip_empty(s)
+
+
+def tech_analoog_digitaal():
+    import math
+    s = new(L_TITLE_ONLY, "Hoe werkt het? Digitaal of analoog",
+            "Achtergrond (±3 min). Klik 1: een digitaal signaal kent maar twee standen: 3,3 V (1) of 0 V (0). Zo werken de trackingsensoren: Pin(…, Pin.IN) en .value().\n"
+            "Klik 2: een analoog signaal kan elke spanning tussen 0 en 3,3 V hebben, zoals bij de lichtsensoren.\n"
+            "Klik 3: de ADC (analoog-digitaal-omzetter) meet die spanning steeds opnieuw en maakt er een getal van: 0 V → 0, 3,3 V → 65535.\n"
+            "De ADC van de Pico 2 meet eigenlijk in 4096 stappen (12 bit); MicroPython schaalt dat met read_u16() op naar 0–65535.\n"
+            "De ultrasone sensor zit er tussenin: digitale pulsen, maar de lengte van de puls geeft de afstand.")
+    t1 = text(s, 0.8, 1.6, 5.6, 0.4, [[("Digitaal", {"bold": True, "color": NAVY}), ("  ·  trackingsensor, Pin.IN", {})]], size=16)
+    d = golf(s, 0.8, 2.15, 5.6, 0.8, bits=[1, 1, 0, 0, 1, 0, 1, 1, 1, 0], color=NAVY)
+    l1 = text(s, 6.5, 1.98, 0.9, 0.35, "1", size=16, bold=True, color=RED, font="Courier New")
+    l0 = text(s, 6.5, 2.78, 0.9, 0.35, "0", size=16, bold=True, color=RED, font="Courier New")
+    t2 = text(s, 0.8, 3.45, 5.6, 0.4, [[("Analoog", {"bold": True, "color": NAVY}), ("  ·  lichtsensor, ADC", {})]], size=16)
+    pts = [(0.8 + 5.6 * k / 60, 4.45 - 0.45 * math.sin(k / 60 * 2 * math.pi * 1.3) - 0.12 * math.sin(k / 60 * 9)) for k in range(61)]
+    a = polylijn(s, pts, color=NAVY, w=2.5)
+    dots = []
+    for k in range(0, 61, 6):
+        x, y = pts[k]
+        c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x - 0.07), Inches(y - 0.07), Inches(0.14), Inches(0.14))
+        c.fill.solid(); c.fill.fore_color.rgb = RED; c.line.fill.background(); c.shadow.inherit = False
+        dots.append(c)
+    adc = pill(s, 0.8, 5.35, 5.6, "ADC: 0 V → 0   …   3,3 V → 65535", fill=RED)
+    card(s, 7.6, 1.7, 5.0, 4.4, "Wat leest de Pico?", [
+        "Digitaal: alleen 0 of 1.", "Bijvoorbeeld: zie ik zwart of wit?", "",
+        "Analoog: alle waarden ertussen.", "Bijvoorbeeld: hoe licht is het?", "",
+        "De ADC meet de spanning vele keren per seconde en maakt er een getal van."], fill=BLUE_T, size=15)
+    animeer(s, [
+        [(t1, "in", {}), (d, "in", {}), (l1, "in", {"delay": 300}), (l0, "in", {"delay": 300})],
+        [(t2, "in", {}), (a, "in", {})],
+        [(c, "in", {"delay": k * 150, "dur": 250}) for k, c in enumerate(dots)] + [(adc, "in", {"delay": len(dots) * 150})],
+    ])
+    strip_empty(s)
+
+
+def tech_ultrasoon():
+    s = new(L_TITLE_ONLY, "Hoe werkt het? Afstand meten met echo",
+            "Achtergrond (±4 min). Klik 1: de Pico zet Trig (GP0) 15 microseconde hoog: het startsein.\n"
+            "Klik 2: de sensor zendt 8 korte pulsjes ultrasoon geluid uit (40 kHz, te hoog om te horen).\n"
+            "Klik 3: het geluid kaatst terug. Zolang het onderweg is, staat Echo (GP1) hoog. De Pico meet hoe lang: t.\n"
+            "Klik 4: afstand = t x 343 m/s / 2 (heen en terug).\n"
+            "Distance_accurate() in pico_car meet 5 keer en neemt het gemiddelde van 3 metingen; buiten bereik (0 of 500 cm of meer) geeft hij 999.")
+    lbox(s, 0.8, 1.75, 1.4, 1.0, NAVY, "sensor\nTrig · Echo", size=13)
+    muur = box(s, 6.2, 1.6, 0.3, 1.4, RGBColor(0x88, 0x88, 0x88), radius=0.02)
+    text(s, 5.7, 3.0, 1.3, 0.35, "voorwerp", size=12, color=MUTED, align=PP_ALIGN.CENTER)
+    heen = [text(s, x, 1.55, 0.5, 0.6, ")", size=30, bold=True, color=RED) for x in (2.5, 3.3, 4.1, 4.9, 5.6)]
+    terug = [text(s, x, 2.15, 0.5, 0.6, "(", size=30, bold=True, color=BLAUW) for x in (5.6, 4.9, 4.1, 3.3, 2.5)]
+    text(s, 0.8, 3.55, 1.6, 0.4, "Trig (GP0)", size=13, bold=True, color=NAVY)
+    trig = polylijn(s, [(2.4, 3.9), (2.7, 3.9), (2.7, 3.55), (2.85, 3.55), (2.85, 3.9), (6.5, 3.9)], color=NAVY, w=2.5)
+    text(s, 0.8, 4.2, 1.6, 0.4, "geluid", size=13, bold=True, color=RED)
+    burst = golf(s, 2.95, 4.2, 0.7, 0.3, duty=0.5, n=8, color=RED, dikte=1.5)
+    text(s, 0.8, 4.85, 1.6, 0.4, "Echo (GP1)", size=13, bold=True, color=BLAUW)
+    echo = polylijn(s, [(2.4, 5.2), (3.65, 5.2), (3.65, 4.85), (5.6, 4.85), (5.6, 5.2), (6.5, 5.2)], color=BLAUW, w=2.5)
+    tl = lijn(s, 3.65, 5.4, 5.6, 5.4, color=BLAUW, w=1.5, pijl=True)
+    tt = text(s, 3.65, 5.45, 2.0, 0.35, "t = tijd heen en terug", size=12, bold=True, color=BLAUW, align=PP_ALIGN.CENTER)
+    form = pill(s, 0.8, 6.0, 5.7, "afstand = t × 343 m/s ÷ 2", fill=RED)
+    card(s, 7.3, 1.7, 5.3, 4.4, "Rekenvoorbeeld", [
+        "Geluid gaat 343 meter per seconde.", "",
+        "De echo is na t = 1,2 ms terug.", "",
+        "1,2 ms × 343 m/s = 41 cm heen en terug.", "",
+        "÷ 2  →  het voorwerp staat op 20,6 cm."], fill=BLUE_T, size=15)
+    animeer(s, [
+        [(trig, "in", {})],
+        [(burst, "in", {})] + [(h, "in", {"delay": 200 + k * 250, "dur": 250}) for k, h in enumerate(heen)],
+        [(c, "in", {"delay": k * 250, "dur": 250}) for k, c in enumerate(terug)] + [(echo, "in", {"delay": 1300}), (tl, "in", {"delay": 1600}), (tt, "in", {"delay": 1600})],
+        [(form, "in", {})],
+    ])
+    strip_empty(s)
+
+
+def tech_tracking():
+    s = new(L_TITLE_ONLY, "Hoe werkt het? Een lijn zien met infrarood",
+            "Achtergrond (±3 min). Elke trackingsensor heeft een infrarood-led en een lichtontvanger naast elkaar.\n"
+            "Klik 1: boven wit kaatst veel infrarood licht terug naar de ontvanger: de sensor geeft 1.\n"
+            "Klik 2: boven zwart wordt het licht opgeslokt; er komt weinig terug: de sensor geeft 0.\n"
+            "Een kleine schakeling (comparator) vergelijkt het teruggekaatste licht met een drempel en maakt er 0 of 1 van. Het ledje boven op de robot laat de uitkomst zien.\n"
+            "Daarom werkt het alleen vlak boven de grond, en kan een glimmende vloer de sensor in de war brengen.")
+    stappen = []
+    for px, wit in ((0.8, True), (6.9, False)):
+        box(s, px, 1.65, 5.7, 4.2, GREY)
+        text(s, px + 0.25, 1.75, 5.2, 0.45, "Boven wit" if wit else "Boven zwart", size=18, bold=True, color=NAVY)
+        lbox(s, px + 1.6, 2.3, 2.5, 0.75, NAVY, "IR-led   ·   ontvanger", size=13)
+        opp = box(s, px + 0.5, 4.3, 4.7, 0.5, WHITE if wit else BLACK, radius=0.02)
+        opp.line.color.rgb = RGBColor(0x99, 0x99, 0x99); opp.line.width = Pt(1)
+        neer = lijn(s, px + 2.2, 3.1, px + 2.7, 4.25, color=RED, w=3, pijl=True)
+        if wit:
+            op = lijn(s, px + 3.1, 4.25, px + 3.6, 3.1, color=RED, w=3, pijl=True)
+            uit = pill(s, px + 0.5, 5.05, 4.7, "veel licht terug  →  1", fill=NAVY)
+            stappen.append([(neer, "in", {}), (op, "in", {"delay": 500}), (uit, "in", {"delay": 900})])
+        else:
+            weg = text(s, px + 2.9, 3.55, 2.2, 0.4, "opgeslokt", size=14, bold=True, color=RED)
+            uit = pill(s, px + 0.5, 5.05, 4.7, "weinig licht terug  →  0", fill=NAVY)
+            stappen.append([(neer, "in", {}), (weg, "in", {"delay": 500}), (uit, "in", {"delay": 900})])
+    text(s, 0.8, 6.0, 11.8, 0.6, "Een comparator vergelijkt het teruggekaatste licht met een drempel en maakt er 0 of 1 van. Het ledje boven op de robot toont de uitkomst.",
+         size=14, color=MUTED)
+    animeer(s, stappen)
+    strip_empty(s)
+
+
+def tech_licht():
+    s = new(L_TITLE_ONLY, "Hoe werkt het? Licht meten met een LDR",
+            "Achtergrond (±3 min). De lichtsensor is een LDR (lichtgevoelige weerstand): veel licht = kleine weerstand, donker = grote weerstand.\n"
+            "Samen met een vaste weerstand R vormt hij een spanningsdeler. De spanning in het midden gaat naar de ADC (GP26 of GP27).\n"
+            "Klik 1: donker, LDR ongeveer 100 kΩ: er blijft weinig spanning over voor de ADC (±0,3 V → ±6 000).\n"
+            "Klik 2: licht, LDR ongeveer 1 kΩ: bijna alle spanning komt bij de ADC (±3,0 V → ±60 000).\n"
+            "De getallen zijn een voorbeeld met R = 10 kΩ; meet ze in de opdracht zelf.")
+    text(s, 2.0, 1.6, 1.0, 0.4, "3,3 V", size=14, bold=True, align=PP_ALIGN.CENTER)
+    lijn(s, 2.5, 2.0, 2.5, 2.3, w=2.5)
+    lbox(s, 2.1, 2.3, 0.8, 1.1, LILAC_T, "LDR", color=NAVY, size=14, radius=0.05)
+    lijn(s, 2.5, 3.4, 2.5, 4.3, w=2.5)
+    lbox(s, 2.1, 4.3, 0.8, 1.1, GREY, "R", color=NAVY, size=14, radius=0.05)
+    lijn(s, 2.5, 5.4, 2.5, 5.7, w=2.5)
+    for x1, x2, yy in ((2.2, 2.8, 5.7), (2.3, 2.7, 5.82), (2.4, 2.6, 5.94)):
+        lijn(s, x1, yy, x2, yy, w=2.5)
+    lijn(s, 2.5, 3.85, 4.15, 3.85, color=RED, w=2.5, pijl=True)
+    lbox(s, 4.2, 3.6, 1.8, 0.5, RED, "ADC (GP26)", size=14)
+    zon = text(s, 0.8, 2.4, 1.2, 0.9, "☀", size=40, color=RGBColor(0xE8, 0xC0, 0x10), align=PP_ALIGN.CENTER)
+    box(s, 6.6, 2.0, 0.6, 3.6, GREY, radius=0.05)
+    laag = box(s, 6.6, 5.25, 0.6, 0.35, NAVY, radius=0.05)
+    hoog = box(s, 6.6, 2.3, 0.6, 3.3, RED, radius=0.05)
+    t_d = text(s, 7.4, 4.95, 5.2, 0.7, [[("Donker: ", {"bold": True, "color": NAVY}), ("LDR ≈ 100 kΩ  →  ±0,3 V  →  ±6 000", {})]], size=15)
+    t_l = text(s, 7.4, 2.2, 5.2, 0.7, [[("Licht: ", {"bold": True, "color": RED}), ("LDR ≈ 1 kΩ  →  ±3,0 V  →  ±60 000", {})]], size=15)
+    text(s, 7.4, 3.35, 5.2, 1.4, "Meer licht → kleinere LDR → meer spanning naar de ADC → hoger getal.", size=15, italic=True, color=MUTED)
+    animeer(s, [
+        [(laag, "in", {}), (t_d, "in", {"delay": 300})],
+        [(zon, "in", {}), (hoog, "in", {"delay": 300}), (t_l, "in", {"delay": 600})],
+    ])
+    strip_empty(s)
+
 # ---------------------------------------------------------------- titel + planning
 titel("5: Programmeren van sensoren",
       "Welkom. Vandaag leert de robot waarnemen: afstand, lijnen op de grond en licht.\n"
@@ -40,6 +209,8 @@ for k, q in enumerate(qs):
     x += 4.02
 strip_empty(s)
 
+tech_microcontroller()
+
 # ---------------------------------------------------------------- wat is een sensor
 s = new(L_TITLE_ONLY, "Wat is een sensor?",
         "Kernbegrip (±3 min). Een sensor meet iets uit de omgeving en zet dat om in een getal dat de Pico kan lezen.\n"
@@ -68,6 +239,8 @@ for h, v, b in sens:
     text(s, x + 0.25, 5.25, 3.3, 0.7, b, size=15)
     x += 4.0
 strip_empty(s)
+
+tech_analoog_digitaal()
 
 # ---------------------------------------------------------------- leerdoelen
 s = new(L_TITLE_ONLY, "Leerdoelen van vandaag",
@@ -105,6 +278,8 @@ text(s, 7.0, 4.9, 5.4, 1.2, [[("Distance_accurate()", {"font": "Courier New", "b
                               (" geeft de afstand in centimeters.", {})]], size=16, anchor=MSO_ANCHOR.MIDDLE)
 next_step(s, "opdracht 1: afstand meten")
 strip_empty(s)
+
+tech_ultrasoon()
 
 doen("Aan de slag: opdracht 1", [
     ("Opdracht  ", "Meet de afstand tot je hand op verschillende afstanden"),
@@ -168,6 +343,8 @@ card(s, 9.9, 1.7, 2.7, 3.0, "4 sensoren", ["T1 T2 T3 T4", "van links", "naar rec
 text(s, 7.2, 5.0, 5.4, 1.2, ["Werkt alleen op korte afstand", "boven de grond (een paar mm)."], size=15, italic=True, color=MUTED)
 strip_empty(s)
 
+tech_tracking()
+
 # ---------------------------------------------------------------- tracking code + patronen
 s = new(L_TITLE_ONLY, "Van sensorwaarden naar sturen",
         "Uitleg (±5 min). De code leest de vier sensoren uit. Bespreek daarna samen de tabel: welke kant moet de robot op?\n"
@@ -215,6 +392,8 @@ text(s, 2.8, 5.05, 2.0, 0.4, "65535  licht", size=14, bold=True, align=PP_ALIGN.
 code(s, 5.2, 1.7, 7.4, "from machine import ADC\nimport time\n\nlight1 = ADC(27)     # lichtsensor 1\nlight2 = ADC(26)     # lichtsensor 2\n\nwhile True:\n    l1 = light1.read_u16()\n    l2 = light2.read_u16()\n    print(\"licht1:\", l1, \" licht2:\", l2)\n    time.sleep(0.5)", size=15)
 next_step(s, "opdracht lichtsensoren")
 strip_empty(s)
+
+tech_licht()
 
 doen("Aan de slag: licht meten", [
     ("Opdracht  ", "Lees beide sensoren uit en schijn er met je telefoonlamp op"),

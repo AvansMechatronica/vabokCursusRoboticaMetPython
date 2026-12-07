@@ -1,0 +1,35 @@
+# FreeCAD-macro: wand voor de doodlopende afslag van het magazijnparcours.
+# Gebruik: FreeCAD > Macro > Macro's... > wand.FCMacro > Uitvoeren
+# Maakt wand.FCStd en wand.stl in dezelfde map als deze macro.
+# Print liggend op de voet (geen support nodig), PLA, 0,2 mm laag, 15% infill.
+import os
+import FreeCAD as App
+import Part
+import Mesh
+
+L = 150.0      # lengte wand (mm), dwars op de lijn
+H = 100.0      # hoogte boven de voet; ruim boven de ultrasoon-sensor
+T = 6.0        # dikte wand
+VOET_B = 40.0  # breedte voet (stabiliteit)
+VOET_H = 4.0   # dikte voet
+
+doc = App.newDocument("Wand")
+
+voet = Part.makeBox(VOET_B, L, VOET_H, App.Vector(-VOET_B / 2, 0, 0))
+wand = Part.makeBox(T, L, H, App.Vector(-T / 2, 0, VOET_H))
+vorm = voet.fuse(wand).removeSplitter()
+
+obj = doc.addObject("Part::Feature", "Wand")
+obj.Shape = vorm
+doc.recompute()
+
+map_ = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else App.getUserMacroDir(True)
+doc.saveAs(os.path.join(map_, "wand.FCStd"))
+Mesh.export([obj], os.path.join(map_, "wand.stl"))
+App.Console.PrintMessage("Wand opgeslagen in %s\n" % map_)
+try:
+    import FreeCADGui as Gui
+    Gui.SendMsgToActiveView("ViewFit")
+    Gui.activeDocument().activeView().viewIsometric()
+except Exception:
+    pass
