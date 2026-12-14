@@ -156,14 +156,19 @@ De uitleg van dit Python-programma vind je in de [Trackingsensor Code Uitleg](le
 Kopieer de bovenstaande code in een eigen bestand (gemaakt in Thonny) en voer deze uit op de pico-robot. Plaats de robot op een oppervlak met een duidelijke lijn (bijvoorbeeld een zwarte tape op een witte vloer) en observeer de waarden die worden weergegeven op de console terwijl de robot over de lijn beweegt. Kijk ook naar de led's boven op de robot: deze zullen uitgaan wanneer de bijbehorende trackingsensor een donkere lijn detecteert.
 
 ### Opdracht 2 (Next-level): Lijn volgen
-Laat de robot zelf een zwarte lijn volgen. Gebruik de twee middelste sensoren (`Tracing_2` en `Tracing_3`) en de motorfuncties uit les 3:
+Laat de robot zelf een zwarte lijn volgen. Gebruik alle vier de sensoren (`Tracing_1` tot en met `Tracing_4`) en de motorfuncties uit les 3. Met de twee middelste sensoren houd je de robot op de lijn; met de buitenste sensoren zie je een scherpe bocht of een dwarse lijn.
 
-| T2 | T3 | Wat betekent het? | Wat doet de robot? |
-|----|----|-------------------|--------------------|
-| 0 | 0 | lijn in het midden | rechtdoor |
-| 0 | 1 | lijn links | bocht naar links |
-| 1 | 0 | lijn rechts | bocht naar rechts |
-| 1 | 1 | lijn kwijt | stoppen (of zoeken) |
+| T1 | T2 | T3 | T4 | Wat betekent het? | Wat doet de robot? |
+|----|----|----|----|-------------------|--------------------|
+| 1 | 0 | 0 | 1 | lijn in het midden | rechtdoor |
+| 1 | 0 | 1 | 1 | lijn iets naar links | flauwe bocht naar links |
+| 0 | 0 | 1 | 1 | lijn ver naar links | scherpe bocht naar links |
+| 1 | 1 | 0 | 1 | lijn iets naar rechts | flauwe bocht naar rechts |
+| 1 | 1 | 0 | 0 | lijn ver naar rechts | scherpe bocht naar rechts |
+| 0 | 0 | 0 | 0 | dwarse lijn | ? |
+| 1 | 1 | 1 | 1 | lijn kwijt | ? |
+
+Bedenk zelf wat de robot moet doen bij de laatste twee regels. Er kunnen ook andere combinaties voorkomen: wat doe je daarmee?
 
 :::{tip}
 Rijd langzaam (bijvoorbeeld snelheid 80 tot 120) en gebruik een korte wachttijd, zoals `time.sleep(0.01)`. Lijnvolgen heb je nodig bij de examenopdracht.

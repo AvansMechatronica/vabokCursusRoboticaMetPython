@@ -348,7 +348,7 @@ tech_tracking()
 # ---------------------------------------------------------------- tracking code + patronen
 s = new(L_TITLE_ONLY, "Van sensorwaarden naar sturen",
         "Uitleg (±5 min). De code leest de vier sensoren uit. Bespreek daarna samen de tabel: welke kant moet de robot op?\n"
-        "Dit is de denkstap voor de uitdaging lijn volgen. Laat studenten de tabel zelf aanvullen voordat je de antwoorden noemt.\n"
+        "Dit is de denkstap voor de uitdaging lijn volgen (opdracht 2, met alle vier de sensoren). Laat studenten de tabel zelf aanvullen voordat je de antwoorden noemt. In de lesstof staan ook flauwe en scherpe bochten en de dwarse lijn (0 0 0 0).\n"
         "Een uitgewerkt voorbeeld staat in VisualCode_RaspberryPico/3.Robotics course/4.Car tracking.py.")
 code(s, 0.8, 1.7, 6.0, "from machine import Pin\nimport time\n\nT1 = Pin(2, Pin.IN)   # links\nT2 = Pin(3, Pin.IN)\nT3 = Pin(4, Pin.IN)\nT4 = Pin(5, Pin.IN)   # rechts\n\nwhile True:\n    print(T1.value(), T2.value(),\n          T3.value(), T4.value())\n    time.sleep(0.1)", size=15)
 text(s, 7.2, 1.7, 5.4, 0.45, "Wat moet de robot doen?", size=19, bold=True, color=NAVY)
@@ -368,7 +368,7 @@ strip_empty(s)
 doen("Aan de slag: lijnen zien", [
     ("1  ", "Lees de vier sensoren uit en beweeg de robot met de hand over de lijn"),
     ("Kijk ook  ", "naar de ledjes boven op de robot"),
-    ("2  ", "Next level: laat de robot zelf de lijn volgen (gebruik de tabel)"),
+    ("2  ", "Next level: laat de robot de lijn volgen met alle vier de sensoren"),
     ("Klaar?  ", "extra: lichtsensoren, of maak opdracht 3 af"),
 ], "Opdracht 1 (±15 min) en daarna lijn volgen (tot ±15:15). Begin langzaam (snelheid 80–120).\n"
    "Lijn volgen is de belangrijkste vaardigheid voor de examenopdracht en voor les 6.",
