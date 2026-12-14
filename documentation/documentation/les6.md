@@ -92,9 +92,16 @@ Geef je robot meer functies met wat je in les 4 hebt geleerd. Kies er minstens t
 ## Deel 2: Gebruik een robot-werktuig
 
 ### Het werktuig
-Aan de voorkant van de robot bevestig je een werktuig. Het werktuig heeft geen eigen motor: de robot verplaatst een voorwerp door te rijden. Je gebruikt je programma met de afstandsbediening uit deel 1 om de robot te besturen.
+Er zijn twee werktuigen: een voor de voorkant en een voor de achterkant van de robot. Een werktuig heeft geen eigen motor: de robot verplaatst een voorwerp door te rijden. Je gebruikt je programma met de afstandsbediening uit deel 1 om de robot te besturen.
 
-![image](../images/werktuig/Afbeelding1.png)
+::::{grid} 2
+:::{grid-item-card} Werktuig aan de voorkant
+![Werktuig aan de voorkant](../images/werktuig/Pico_w_WerktuigVoor.png)
+:::
+:::{grid-item-card} Werktuig aan de achterkant
+![Werktuig aan de achterkant](../images/werktuig/Pico_w_WerktuigAchter.png)
+:::
+::::
 
 Je gaat twee voorwerpen verplaatsen:
 * een **rechthoekig blokje**

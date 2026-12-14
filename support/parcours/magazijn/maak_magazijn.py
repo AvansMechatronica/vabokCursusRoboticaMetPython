@@ -1,8 +1,14 @@
 """Genereert het magazijnparcours voor de Vabok Pico-robot.
 
 Uitvoer:
-  magazijn_A1.pdf          - ware grootte, A1 staand (594 x 841 mm)
-  magazijn_A4_preview.pdf  - verkleinde preview op A4 (schaal 1:2,83)
+  magazijn_A0.pdf            - ware grootte, A0 staand (841 x 1189 mm)
+  magazijn_A0_preview_A4.pdf - verkleinde preview op A4
+  magazijn_A1.pdf            - zelfde parcours op A1 (594 x 841 mm)
+  magazijn_A1_preview_A4.pdf
+
+De indeling is getekend in "tekeneenheden" (A1 = 1 mm). Voor A0 wordt de
+indeling met F = 1189/841 vergroot, maar spoorbreedte, stopbalken, stellingvakken
+en de wandvoet houden hun echte maat in mm (zie set_formaat).
 
 Alle maten in mm, oorsprong linksboven, y naar beneden (zoals in de schets).
 Gebruik: python maak_magazijn.py
@@ -14,14 +20,28 @@ from reportlab.lib.units import mm
 from reportlab.lib.colors import Color, black, white
 
 W, H = 594.0, 841.0          # A1 staand
-LIJN = 20.0                  # lijndikte (mm), past bij de 4 IR-lijnsensoren
+LIJN_MM = 18.0               # spoorbreedte (echte mm), voor de 4 IR-lijnsensoren
+SQ_MM = 40.0                 # stellingvak 40 x 40 mm (echt)
+STOP_MM = 80.0               # lengte stopbalk (echt)
+WAND_MM = (150.0, 40.0, 6.0) # wand: lengte, voetbreedte, dikte (echt, zie wand.FCMacro)
+F = 1.0                      # vergroting indeling (1 = A1)
 TRUNK_X = 290.0              # hoofdgang
 R = 100.0                    # bochtstraal hartlijn afslagen
 STOP_X = 490.0               # einde lijn bij stellingen
-SQ = 40.0                    # stellingvak 40 x 40 mm
 DOOD_X = 360.0               # einde van de misleidende (doodlopende) afslag
 WAND_X = 385.0               # voorkant voet van de 3D-geprinte wand
-WAND_L, WAND_VOET, WAND_DIK = 150.0, 40.0, 6.0  # zie wand.FCMacro
+
+
+def set_formaat(f):
+    """Zet vergroting f en reken echte maten om naar tekeneenheden."""
+    global F, LIJN, SQ, STOP_L, WAND_L, WAND_VOET, WAND_DIK, ZONE, _PTS
+    F = f
+    LIJN = LIJN_MM / f
+    SQ = SQ_MM / f
+    STOP_L = STOP_MM / f
+    WAND_L, WAND_VOET, WAND_DIK = (m / f for m in WAND_MM)
+    ZONE = LIJN / 2 + 30.0
+    _PTS = None
 
 GRIJS_VULLING = Color(0.93, 0.93, 0.93)
 GRIJS_LIJN = Color(0.70, 0.70, 0.70)
@@ -72,7 +92,6 @@ def routes():
 # ---------------------------------------------------------------------------
 # Vrije zone rond de rijlijnen: hier komt geen decoratie, zodat de IR-sensoren
 # alleen de zwarte lijn op lichte betonvloer zien.
-ZONE = LIJN / 2 + 30.0
 VLOER = Color(0.91, 0.91, 0.90)
 
 
@@ -84,8 +103,8 @@ def route_punten():
             n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 2))
             pts += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n + 1)]
     for y in STELLINGEN.values():          # stopbalken stellingen
-        pts += [(STOP_X - LIJN / 2, y + d) for d in range(-40, 41, 2)]
-    pts += [(x_v + d, 740.0) for d in range(-40, 41, 2)]  # stopbalk expeditie
+        pts += [(STOP_X - LIJN / 2, y + d * STOP_L / 80) for d in range(-40, 41, 2)]
+    pts += [(x_v + d * STOP_L / 80, 750 - LIJN / 2) for d in range(-40, 41, 2)]  # stopbalk expeditie
     return pts
 
 
@@ -107,7 +126,7 @@ def vrij(x0, y0, x1, y1):
 
 def teken(c, s):
     """Teken het hele magazijn op canvas c met schaalfactor s (mm -> pt * s)."""
-    k = mm * s
+    k = mm * s * F
     rnd = random.Random(7)   # vaste seed: elke keer dezelfde tekening
 
     def X(x):
@@ -378,8 +397,8 @@ def teken(c, s):
     # stopbalken (dwars op de lijn, 20 x 80 mm)
     c.setFillColor(black)
     for y in STELLINGEN.values():
-        c.rect(X(STOP_X - LIJN), Y(y + 40), LIJN * k, 80 * k, fill=1, stroke=0)
-    c.rect(X(x_v - 40), Y(750), 80 * k, LIJN * k, fill=1, stroke=0)
+        c.rect(X(STOP_X - LIJN), Y(y + STOP_L / 2), LIJN * k, STOP_L * k, fill=1, stroke=0)
+    c.rect(X(x_v - STOP_L / 2), Y(750), STOP_L * k, LIJN * k, fill=1, stroke=0)
     tekst(x_v + 58, 735, "START", 9, Color(0.85, 0.40, 0.02))
 
     # ---------------- titelblok ----------------
@@ -389,19 +408,23 @@ def teken(c, s):
     c.restoreState()
     donker = Color(0.25, 0.25, 0.28)
     tekst(18, 22, "Magazijn - robotparcours", 16, donker, centreer=False)
-    tekst(18, 36, "Vabok Robotica met Python  |  A1, schaal 1:1", 8.5, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
-    tekst(18, 47, "Lijn 20 mm zwart  |  bochtstraal hartlijn 90-100 mm", 8.5, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
+    tekst(18, 36, "Vabok Robotica met Python  |  %s, schaal 1:1" % ("A0" if F > 1 else "A1"), 8.5, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
+    tekst(18, 47, "Spoor %d mm zwart  |  bochtstraal hartlijn %d-%d mm" % (LIJN_MM, round(90 * F), round(100 * F)), 8.5, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
     tekst(18, 58, "Stopbalk = alle 4 sensoren zwart = bestemming bereikt", 8.5, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
     sx, sy = 18, 74
     c.setFillColor(Color(0.4, 0.4, 0.4))
-    c.rect(X(sx), Y(sy + 3), 100 * k, 3 * k, fill=1, stroke=0)
+    c.rect(X(sx), Y(sy + 3), 100 / F * k, 3 * k, fill=1, stroke=0)
     for i in range(0, 101, 50):
-        c.rect(X(sx + i) - 0.3 * k, Y(sy + 6), 0.6 * k, 6 * k, fill=1, stroke=0)
-    tekst(sx + 105, sy + 1, "100 mm (controleer na printen)", 7, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
+        c.rect(X(sx + i / F) - 0.3 * k, Y(sy + 6), 0.6 * k, 6 * k, fill=1, stroke=0)
+    tekst(sx + 100 / F + 5, sy + 1, "100 mm (controleer na printen)", 7, Color(0.4, 0.4, 0.4), font="Helvetica", centreer=False)
 
 
-def maak(bestand, pw, ph, s):
+def maak(bestand, pw, ph, s, f):
+    """pw x ph = papier in mm, s = verkleining (1 = ware grootte), f = vergroting indeling."""
+    set_formaat(f)
     c = canvas.Canvas(bestand, pagesize=(pw * mm, ph * mm))
+    # indeling horizontaal centreren (A0 is iets breder dan 594 * F)
+    c.translate((pw - W * f * s) / 2 * mm, 0)
     c.setTitle("Vabok magazijnparcours")
     c.setAuthor("Vabok Robotica met Python")
     teken(c, s)
@@ -410,6 +433,11 @@ def maak(bestand, pw, ph, s):
 
 
 if __name__ == "__main__":
-    maak("magazijn_A1.pdf", W, H, 1.0)
-    maak("magazijn_A4_preview.pdf", 210, 297, 210 / W)
-    print("Klaar: magazijn_A1.pdf en magazijn_A4_preview.pdf")
+    import os
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))   # uitvoer altijd naast het script
+    FA0 = 1189.0 / 841.0
+    maak("magazijn_A0.pdf", 841, 1189, 1.0, FA0)
+    maak("magazijn_A0_preview_A4.pdf", 210, 297, 297 / 1189, FA0)
+    maak("magazijn_A1.pdf", 594, 841, 1.0, 1.0)
+    maak("magazijn_A1_preview_A4.pdf", 210, 297, 297 / 841, 1.0)
+    print("Klaar: A0 en A1 (met A4-previews)")

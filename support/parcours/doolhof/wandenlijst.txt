@@ -1,0 +1,25 @@
+Wandenlijst magazijn-doolhof (grid 4 x 7, vak 210 mm)
+Expeditie (start) = vak linksonder.
+Coördinaten in mm vanaf de linkerbovenhoek.
+
+Buitenrand: 22 wanden
+Binnenwanden: 17
+  verticaal   van ( 210,    0) naar ( 210,  210)
+  horizontaal  van ( 420,  210) naar ( 630,  210)
+  horizontaal  van ( 630,  210) naar ( 840,  210)
+  verticaal   van ( 210,  210) naar ( 210,  420)
+  horizontaal  van ( 420,  420) naar ( 630,  420)
+  horizontaal  van ( 630,  420) naar ( 840,  420)
+  verticaal   van ( 210,  420) naar ( 210,  630)
+  horizontaal  van (   0,  630) naar ( 210,  630)
+  verticaal   van ( 630,  420) naar ( 630,  630)
+  horizontaal  van ( 420,  630) naar ( 630,  630)
+  horizontaal  van ( 630,  630) naar ( 840,  630)
+  horizontaal  van ( 210,  840) naar ( 420,  840)
+  horizontaal  van ( 420,  840) naar ( 630,  840)
+  horizontaal  van ( 630,  840) naar ( 840,  840)
+  verticaal   van ( 210,  840) naar ( 210, 1050)
+  verticaal   van ( 210, 1050) naar ( 210, 1260)
+  verticaal   van ( 210, 1260) naar ( 210, 1470)
+
+Totaal: 39 wanden van 210 mm, 36 profielen
