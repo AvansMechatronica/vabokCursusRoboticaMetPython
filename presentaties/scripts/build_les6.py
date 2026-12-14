@@ -29,8 +29,8 @@ def tech_ir():
             "Klik 2: het knipperen is een code van 32 bits. Steeds een kort flitsje licht; een korte pauze erna betekent 0, een lange pauze betekent 1. In de code zitten een adres en het knopnummer.\n"
             "Klik 3: de IR-ontvanger op de robot (GP7) vangt het licht op. Ir.Getir() uit pico_car zet de bits om in het knopnummer.\n"
             "Klik 4: geen knop ingedrukt: Getir() geeft None. Knop ingedrukt houden: de afstandsbediening herhaalt de code, dus Getir() blijft het nummer geven.")
-    lbox(s, 0.8, 1.75, 1.9, 3.4, GREY, "Afstands-\nbediening", color=NAVY, size=16)
-    led = lbox(s, 1.25, 1.95, 1.0, 0.45, RED, "IR-led", size=12)
+    pic(s, IMG + "afstandsbediening.png", 0.8, 2.05, 1.9, 3.5)
+    led = lbox(s, 1.25, 1.6, 1.0, 0.4, RED, "IR-led", size=12)
     bits = [1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0]
     flits = golf(s, 3.2, 2.1, 5.2, 0.7, bits=bits, color=RED, dikte=3)
     lab1 = text(s, 3.2, 2.9, 5.2, 0.4, "licht aan/uit, onzichtbaar infrarood", size=14, italic=True, color=MUTED, align=PP_ALIGN.CENTER)

@@ -4,7 +4,13 @@ Deze les bestaat uit twee delen. In deel 1 bestuur je de robot op afstand met de
 
 ## Deel 1: De robot besturen met de afstandsbediening
 
-Op de pico-robot zit een infrarood-ontvanger (IR-ontvanger) op pin GP7. Daarmee kan de robot de knoppen van de afstandsbediening ontvangen.
+:::{image} ../images/afstandsbediening.png
+:alt: De infrarood-afstandsbediening
+:width: 150px
+:align: right
+:::
+
+Op de pico-robot zit een infrarood-ontvanger (IR-ontvanger) op pin GP7. Daarmee kan de robot de knoppen van de afstandsbediening ontvangen. Je bestuurt de robot met deze afstandsbediening: hij heeft de cijfers 0 tot en met 9 en nog een aantal andere knoppen.
 
 :::{dropdown} Hoe werkt het? Een afstandsbediening met infrarood
 :color: info
