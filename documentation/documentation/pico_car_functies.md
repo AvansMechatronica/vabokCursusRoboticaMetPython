@@ -39,6 +39,29 @@ Motor = pico_car()
 
 ### Motor Functies
 
+#### `Car_MaxSpeed(max_speed)`
+
+Stelt de topsnelheid in voor alle rijfuncties (`Car_Run`, `Car_Back`, `Car_Left` en `Car_Right`).
+
+**Parameters:**
+- `max_speed` (int): 0-257, standaard 128. Waarden buiten dit bereik worden begrensd.
+
+**Voorbeeld:**
+```python
+Motor = pico_car()
+Motor.Car_MaxSpeed(64)    # Rustig rijden
+Motor.Car_Run(255, 255)   # Rijdt nu op ongeveer 25% vermogen
+Motor.Car_MaxSpeed(257)   # Vol vermogen
+```
+
+**Uitleg:**
+- Het motorsignaal (PWM 0-65535) is `snelheid × max_speed`
+- Standaard (128) geeft `Car_Run(255, 255)` ongeveer half vermogen
+- Met 257 krijg je vol vermogen (255 × 257 = 65535)
+- Roep de functie één keer aan na `Motor = pico_car()`; de instelling blijft gelden voor alle rijfuncties
+
+---
+
 #### `Car_Run(speed1, speed2)`
 
 Laat de robot vooruit rijden.
@@ -57,7 +80,7 @@ Motor.Car_Run(200, 150)  # Vooruit met bocht naar rechts
 
 **Uitleg:**
 - 0 = motor staat stil
-- 255 = maximale snelheid
+- 255 = maximale snelheid (begrensd door `Car_MaxSpeed`)
 - Verschillende snelheden voor linker en rechter motor zorgen voor bochten
 
 ---

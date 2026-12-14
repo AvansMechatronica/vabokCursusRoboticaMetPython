@@ -172,6 +172,8 @@ Bedenk zelf wat de robot moet doen bij de laatste twee regels. Er kunnen ook and
 
 :::{tip}
 Rijd langzaam (bijvoorbeeld snelheid 80 tot 120) en gebruik een korte wachttijd, zoals `time.sleep(0.01)`. Lijnvolgen heb je nodig bij de examenopdracht.
+
+Optie: met `Motor.Car_MaxSpeed(...)` begrens je in één keer de snelheid van alle motorfuncties (standaard 128, maximaal 257). Zie de [Pico Car functies](pico_car_functies.md).
 :::
 
 ## Lichtsensoren (extra)
